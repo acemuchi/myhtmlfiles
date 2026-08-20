@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ace NCEA — Reading Co-requisite Workbook (32403)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF8F4;          /* warm off-white: less glare than pure white */
+  --card:#FFFFFF;
+  --ink:#1C2024;            /* not pure black: softer contrast */
+  --ink2:#565E66;
+  --ink3:#8A9299;
+  --rule:#E2E0DA;
+  --o1:#0F5F63;  --o1t:#E7F1F1;   /* Outcome 1 = teal   */
+  --o2:#9A5A12;  --o2t:#FBF1E4;   /* Outcome 2 = amber  */
+  --o3:#6E3A62;  --o3t:#F7EEF5;   /* Outcome 3 = plum   */
+  --hi:#FFE9A8;             /* highlighter yellow */
+  --good:#2C6B3F; --goodt:#EAF3EC;
+  --bad:#A33636;  --badt:#FAEDED;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{
+  margin:0;padding:0 16px 90px;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:18px;line-height:1.7;   /* generous for tracking */
+  text-align:left;                                          /* never justified */
+}
+.wrap{max-width:760px;margin:0 auto}   /* ~66 char line length */
+p{margin:0 0 1em;max-width:64ch}
+
+/* ---------------- brand + hero ---------------- */
+.brandbar{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:14px 0 10px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.wm{font-size:13px;letter-spacing:.44em;font-weight:700;text-transform:uppercase}
+.wm .thin{font-weight:400}
+.brandbar .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+
+.hero{background:var(--o1);color:#fff;border-radius:16px;padding:34px clamp(22px,5vw,44px);
+  margin:20px 0 10px}
+.hero .kick{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#A6CFD1;
+  font-weight:700;margin:0 0 12px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.08;margin:0 0 14px;font-weight:800;
+  letter-spacing:-.02em;max-width:18ch}
+.hero p{color:#D8EAEA;margin:0;max-width:50ch;font-size:18px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero .chips span{border:1px solid rgba(255,255,255,.36);border-radius:999px;padding:6px 14px;
+  font-size:13.5px;color:#EAF4F4}
+
+/* ---------------- generic blocks ---------------- */
+h2.sec{font-size:clamp(23px,4vw,31px);font-weight:800;letter-spacing:-.015em;
+  margin:56px 0 4px;line-height:1.15}
+h2.sec .pre{display:block;font-size:12.5px;letter-spacing:.19em;text-transform:uppercase;
+  color:var(--ink2);font-weight:700;margin-bottom:7px;letter-spacing:.19em}
+.lede{font-size:19px;color:var(--ink2);max-width:60ch;margin-bottom:22px}
+
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:22px clamp(18px,3.4vw,28px);margin:18px 0}
+.card h3{font-size:20px;margin:0 0 10px;font-weight:700}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;
+  background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin:18px 0}
+.facts div{background:var(--card);padding:16px 18px}
+.facts b{display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink2);margin-bottom:5px;font-weight:700}
+.facts span{font-size:17px;font-weight:600;line-height:1.4;display:block}
+
+/* rules */
+.rule-card{display:flex;gap:18px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--rule);border-left:5px solid var(--o1);border-radius:0 12px 12px 0;
+  padding:20px 22px;margin:14px 0}
+.rule-card .n{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--o1);
+  line-height:1;flex:none;padding-top:2px}
+.rule-card h3{margin:0 0 6px;font-size:19px;font-weight:700}
+.rule-card p{margin:0;max-width:58ch}
+.rule-card p + p{margin-top:.7em}
+
+/* ---------------- the 7 type cards ---------------- */
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:10px;margin:20px 0 8px}
+.map a{display:block;text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--rule);border-radius:12px;padding:14px 16px}
+.map a:hover{border-color:var(--ink2)}
+.map .badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;
+  border-radius:8px;font-family:var(--mono);font-weight:600;font-size:15px;margin-bottom:9px}
+.map .t{display:block;font-weight:700;font-size:16.5px;line-height:1.3}
+.map .pc{display:block;font-family:var(--mono);font-size:12.5px;color:var(--ink3);margin-top:5px}
+.o1 .badge,.badge.o1{background:var(--o1t);color:var(--o1)}
+.o2 .badge,.badge.o2{background:var(--o2t);color:var(--o2)}
+.o3 .badge,.badge.o3{background:var(--o3t);color:var(--o3)}
+
+.type{margin:52px 0 0;scroll-margin-top:16px}
+.type-head{display:flex;gap:16px;align-items:flex-start;border-top:3px solid var(--ink);
+  padding-top:16px}
+.type-head .badge{width:46px;height:46px;border-radius:12px;font-size:21px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600}
+.type-head h3{margin:0;font-size:clamp(21px,3.6vw,27px);font-weight:800;letter-spacing:-.015em;
+  line-height:1.15}
+.type-head .pc{display:block;font-family:var(--mono);font-size:13px;color:var(--ink2);
+  font-weight:400;margin-top:5px;letter-spacing:0}
+
+.spot{border-radius:12px;padding:16px 20px;margin:18px 0}
+.spot.o1{background:var(--o1t)} .spot.o2{background:var(--o2t)} .spot.o3{background:var(--o3t)}
+.spot b{display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;
+  margin-bottom:8px;font-weight:700}
+.spot.o1 b{color:var(--o1)} .spot.o2 b{color:var(--o2)} .spot.o3 b{color:var(--o3)}
+.spot ul{margin:0;padding-left:20px}
+.spot li{margin:5px 0;max-width:58ch}
+.spot li em{font-style:normal;background:var(--hi);padding:1px 4px;border-radius:3px}
+
+.steps{counter-reset:st;list-style:none;padding:0;margin:18px 0}
+.steps li{counter-increment:st;position:relative;padding:12px 0 12px 52px;
+  border-bottom:1px solid var(--rule);max-width:62ch}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:11px;width:32px;height:32px;
+  border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-family:var(--mono);font-size:15px;font-weight:600}
+.steps li b{font-weight:700}
+
+/* text extracts */
+.extract{background:var(--card);border:1px solid var(--rule);border-radius:12px;
+  padding:20px 24px;margin:16px 0}
+.extract .lab{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink2);
+  font-weight:700;margin:0 0 10px;display:block}
+.extract h4{margin:0 0 10px;font-size:19px;font-weight:700}
+.extract p{margin:0 0 .85em;max-width:60ch}
+.extract p:last-child{margin-bottom:0}
+.extract ul{margin:.4em 0 .9em;padding-left:22px}
+.extract li{margin:4px 0}
+mark{background:var(--hi);padding:1px 3px;border-radius:3px}
+
+/* worked example */
+.we{border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin:20px 0;background:var(--card)}
+.we-top{background:#F3F1EC;padding:13px 20px;border-bottom:1px solid var(--rule)}
+.we-top b{font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.we-body{padding:18px 20px 20px}
+.we-q{font-weight:700;margin:0 0 12px;max-width:60ch}
+ul.opts{list-style:none;margin:0 0 14px;padding:0}
+ul.opts li{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--rule);
+  border-radius:9px;margin:0 0 7px;max-width:62ch;background:#fff}
+ul.opts .bx{width:20px;height:20px;border:1.7px solid var(--ink2);border-radius:4px;flex:none;margin-top:2px}
+ul.opts li.pick{border-color:var(--good);background:var(--goodt)}
+ul.opts li.pick .bx{background:var(--good);border-color:var(--good);position:relative}
+ul.opts li.pick .bx::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+  border:solid #fff;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+ul.opts .why{display:block;font-size:15px;color:var(--ink2);margin-top:3px}
+ul.opts li.pick .why{color:var(--good);font-weight:600}
+.thinking{background:#F7F6F2;border-radius:10px;padding:14px 18px;margin:14px 0 0}
+.thinking b{display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ink2);margin-bottom:6px;font-weight:700}
+.thinking p{margin:0 0 .6em;max-width:60ch}
+.thinking p:last-child{margin-bottom:0}
+
+/* your turn */
+.turn{border:2px solid var(--ink);border-radius:14px;padding:20px 22px;margin:22px 0;background:var(--card)}
+.turn>b{display:block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:800;margin-bottom:6px}
+.turn .hint{font-size:15.5px;color:var(--ink2);margin:0 0 16px}
+.q{margin:0 0 20px}
+.q:last-child{margin-bottom:0}
+.q .qt{font-weight:700;margin:0 0 10px;max-width:60ch}
+.q .qt .n{font-family:var(--mono);color:var(--ink2);margin-right:8px}
+label.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1px solid var(--rule);
+  border-radius:9px;margin:0 0 7px;cursor:pointer;background:#fff;max-width:62ch}
+label.opt:hover{border-color:var(--ink2);background:#FDFCFA}
+label.opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--o1)}
+details.ans{margin:10px 0 0}
+details.ans>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;
+  font-size:13px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--o1);
+  border:1.6px solid var(--o1);border-radius:999px;padding:7px 16px;background:#fff;min-height:40px}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary:hover{background:var(--o1);color:#fff}
+details.ans>summary:focus-visible{outline:3px solid var(--o1);outline-offset:3px}
+.ansbody{margin-top:12px;background:var(--goodt);border:1px solid #C6DCCC;border-radius:10px;
+  padding:14px 18px}
+.ansbody p{margin:0 0 .6em;max-width:60ch}
+.ansbody p:last-child{margin-bottom:0}
+.ansbody .k{font-weight:800;color:var(--good)}
+
+/* traps */
+.trap{background:var(--badt);border:1px solid #E3C3C3;border-left:5px solid var(--bad);
+  border-radius:0 12px 12px 0;padding:16px 20px;margin:16px 0}
+.trap b{display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--bad);
+  font-weight:700;margin-bottom:6px}
+.trap p{margin:0;max-width:60ch}
+
+/* checklist */
+.check{list-style:none;margin:16px 0;padding:0}
+.check li{display:flex;gap:14px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--rule);border-radius:11px;padding:14px 18px;margin:0 0 9px;max-width:64ch}
+.check .bx{width:24px;height:24px;border:2px solid var(--ink2);border-radius:6px;flex:none;margin-top:2px}
+
+table.grid{border-collapse:collapse;width:100%;margin:16px 0;font-size:16px}
+table.grid th,table.grid td{border:1px solid var(--rule);padding:11px 13px;text-align:left;
+  vertical-align:top}
+table.grid thead th{background:var(--o1);color:#fff;font-weight:700;font-size:14.5px;
+  border-color:var(--o1)}
+table.grid td.c{font-family:var(--mono);font-size:14px;white-space:nowrap;color:var(--ink2)}
+table.grid tbody tr:nth-child(even){background:#F7F6F2}
+
+.toolbar{position:sticky;top:0;z-index:40;background:rgba(250,248,244,.95);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);margin:0 -16px 0;
+  padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.toolbar .in{max-width:760px;margin:0 auto;width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:10px 16px;border:1.7px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;
+  border-radius:999px;min-height:44px}
+.btn:hover{background:var(--ink);color:#fff}
+.btn:focus-visible{outline:3px solid var(--o1);outline-offset:3px}
+.btn.g{border-color:var(--o1);color:var(--o1)}
+.btn.g:hover{background:var(--o1);color:#fff}
+.prog{margin-left:auto;font-family:var(--mono);font-size:13.5px;color:var(--ink2)}
+
+.endnote{margin-top:60px;border-top:3px solid var(--ink);padding-top:18px;font-size:15.5px;color:var(--ink2)}
+.endnote a{color:var(--o1)}
+
+@media(max-width:560px){
+  body{font-size:17px;padding:0 12px 70px}
+  .toolbar{margin:0 -12px;padding:10px 12px}
+  .type-head{gap:12px}
+  .type-head .badge{width:38px;height:38px;font-size:18px}
+  .rule-card{gap:13px;padding:17px 18px}
+}
+/* tables scroll rather than push the page wide on small screens */
+.card table.grid{display:block;overflow-x:auto;white-space:normal}
+@media(max-width:430px){
+  table.grid{font-size:15px}
+  table.grid th,table.grid td{padding:9px 10px}
+}
+@media print{
+  body{background:#fff;padding:0;font-size:11pt}
+  .toolbar,.map{display:none}
+  .hero{background:#0F5F63!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  details.ans>.ansbody{display:block}
+  .type,.we,.turn,.extract{break-inside:avoid}
+  @page{margin:16mm}
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar"><div class="in">
+  <button class="btn g" id="rev" type="button">Show all answers</button>
+  <button class="btn" id="clr" type="button">Clear my ticks</button>
+  <span class="prog" id="prog">0 of 14 answered</span>
+</div></div>
+
+<div class="wrap">
+
+  <div class="brandbar">
+    <span class="wm">Ace <span class="thin">NCEA</span></span>
+    <span class="tag">Reading Co-requisite &middot; 32403</span>
+  </div>
+
+  <header class="hero">
+    <p class="kick">Literacy &middot; Reading &middot; Level 1</p>
+    <h1>Every question is one of seven types.</h1>
+    <p>Learn the seven, and there is nothing left in this assessment that can surprise you. That is the whole workbook.</p>
+    <div class="chips"><span>35 questions</span><span>All multiple choice</span><span>No writing at all</span><span>60 minutes</span></div>
+  </header>
+
+  <!-- ============================================ PART 1 -->
+  <h2 class="sec"><span class="pre">Part 1</span>What you are walking into</h2>
+  <p class="lede">Read this once. It removes most of the fear, because the paper is far more predictable than people expect.</p>
+
+  <div class="facts">
+    <div><b>Standard</b><span>32403, 5 credits</span></div>
+    <div><b>Grade</b><span>Achieved or Not Achieved</span></div>
+    <div><b>Questions</b><span>35, every one multiple choice</span></div>
+    <div><b>Your job</b><span>Tick one box. Never write.</span></div>
+    <div><b>Texts</b><span>6 reading passages</span></div>
+    <div><b>Time</b><span>Built for 60 min, but no hard cut-off</span></div>
+  </div>
+
+  <div class="card">
+    <h3>The shape of the paper never changes</h3>
+    <p>I checked this against the real 2026 papers. Both of them, exactly:</p>
+    <table class="grid">
+      <thead><tr><th>Question</th><th>What it gives you</th><th class="c">Parts</th></tr></thead>
+      <tbody>
+        <tr><td>One</td><td>One longer article, often about several people</td><td class="c">6</td></tr>
+        <tr><td>Two</td><td>Three short texts on one topic</td><td class="c">6</td></tr>
+        <tr><td>Three</td><td>An opinion article by a named writer</td><td class="c">6</td></tr>
+        <tr><td>Four</td><td>A set of rules, plus examples to judge</td><td class="c">6</td></tr>
+        <tr><td>Five</td><td>An information text, plus someone's story</td><td class="c">6</td></tr>
+        <tr><td>Six</td><td>A bit of a novel, plus an author interview</td><td class="c">5</td></tr>
+      </tbody>
+    </table>
+    <p><b>Six questions. Thirty-five parts. Four options each.</b> One option is right and three are wrong, every single time.</p>
+  </div>
+
+  <div class="card">
+    <h3>And the seven types are evenly spread</h3>
+    <p>Behind the scenes, NZQA tags every question with one of seven skills. In both 2026 papers there were <b>exactly five questions of each type</b>. Not roughly five. Exactly five.</p>
+    <p>So if a type feels hard, that is five marks out of thirty-five you can go and fix on purpose. That is what the rest of this workbook does.</p>
+  </div>
+
+  <!-- ============================================ PART 2 -->
+  <h2 class="sec"><span class="pre">Part 2</span>Three rules that fix most mistakes</h2>
+  <p class="lede">The examiner reports say the same things every year. Nearly all of it comes back to these three.</p>
+
+  <div class="rule-card">
+    <span class="n">1</span>
+    <div>
+      <h3>The answer is in the text. Always.</h3>
+      <p>This is not a test of what you think, what you already know, or what sounds sensible. It is a test of what the text actually says. Before you tick, you should be able to put your finger on the words that prove it.</p>
+      <p>If you cannot find the proof, you have not found the answer yet.</p>
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <span class="n">2</span>
+    <div>
+      <h3>Read all four options before you tick anything.</h3>
+      <p>The examiners write one option that <em>sounds</em> right if you only half-read the text. It is usually option A or B, and it is usually placed first on purpose.</p>
+      <p>Reading all four costs you about eight seconds. Missing the trap costs you a mark.</p>
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <span class="n">3</span>
+    <div>
+      <h3>Cross out the ones you can kill.</h3>
+      <p>You do not have to spot the right answer. You can get there by killing the wrong ones. Most wrong options die for an obvious reason: too extreme, not mentioned anywhere, or true about the wrong part of the text.</p>
+      <p>Kill two and you are choosing between two. That is a coin flip at worst, and usually much better than that.</p>
+    </div>
+  </div>
+
+  <!-- ============================================ PART 3 -->
+  <h2 class="sec"><span class="pre">Part 3</span>The seven types</h2>
+  <p class="lede">Each one below: how to recognise it, what to do, a worked example, then two for you. Work in order. Do the practice before you open the answer.</p>
+
+  <nav class="map">
+    <a href="#t1" class="o1"><span class="badge">1</span><span class="t">Find the fact or the main idea</span><span class="pc">5 marks &middot; PC 1.1</span></a>
+    <a href="#t2" class="o1"><span class="badge">2</span><span class="t">Why did the writer do that?</span><span class="pc">5 marks &middot; PC 1.2</span></a>
+    <a href="#t3" class="o1"><span class="badge">3</span><span class="t">What does this word mean?</span><span class="pc">5 marks &middot; PC 1.3</span></a>
+    <a href="#t4" class="o2"><span class="badge">4</span><span class="t">Who is it for, and why?</span><span class="pc">5 marks &middot; PC 2.1</span></a>
+    <a href="#t5" class="o2"><span class="badge">5</span><span class="t">Can you trust it?</span><span class="pc">5 marks &middot; PC 2.2</span></a>
+    <a href="#t6" class="o3"><span class="badge">6</span><span class="t">Which source should I pick?</span><span class="pc">5 marks &middot; PC 3.1</span></a>
+    <a href="#t7" class="o3"><span class="badge">7</span><span class="t">Put two texts together</span><span class="pc">5 marks &middot; PC 3.2</span></a>
+  </nav>
+
+  <!-- ---------- TYPE 1 ---------- -->
+  <section class="type" id="t1">
+    <div class="type-head"><span class="badge o1">1</span>
+      <h3>Find the fact or the main idea<span class="pc">Performance criterion 1.1 &middot; about 5 of the 35 marks</span></h3></div>
+
+    <div class="spot o1"><b>You will know it because the question says</b>
+      <ul>
+        <li>&ldquo;The main purpose of the article is to&hellip;&rdquo;</li>
+        <li>&ldquo;The best <em>title</em> for the article would be&hellip;&rdquo;</li>
+        <li>&ldquo;To do X, a person needs&hellip;&rdquo;</li>
+        <li>&ldquo;According to the text&hellip;&rdquo;</li>
+      </ul>
+    </div>
+
+    <ol class="steps">
+      <li><b>Decide first: is this about one detail, or the whole text?</b> A &ldquo;main idea&rdquo; or &ldquo;best title&rdquo; question must cover <em>everything</em> in the text, not just one paragraph.</li>
+      <li><b>For a detail question,</b> find the word from the question in the text and read the sentence before and after it.</li>
+      <li><b>For a main-idea question,</b> kill any option that is only true of one part. That is the classic trap.</li>
+    </ol>
+
+    <div class="extract">
+      <span class="lab">Read this first</span>
+      <h4>Three who came back</h4>
+      <p>When the cyclone hit the valley, three local businesses lost almost everything. Eighteen months on, all three are trading again, though none of them looks the way it did before.</p>
+      <p>Hana Reweti reopened her bakery in a shipping container while the main shop was rebuilt. She now sells more online than she ever did over the counter. Tomasi Faleolo lost his mechanic's workshop entirely and moved into a shared space with two other mechanics, splitting the rent and the tools. Priya Anand kept her bookshop but turned half of it into a cafe, because, she says, &ldquo;people needed somewhere to sit down more than they needed another shelf&rdquo;.</p>
+      <p>None of them describes the past two years as easy. All three say the same thing about what got them through: other people in the valley.</p>
+    </div>
+
+    <div class="we">
+      <div class="we-top"><b>Worked example</b></div>
+      <div class="we-body">
+        <p class="we-q">The main purpose of the article is to:</p>
+        <ul class="opts">
+          <li><span class="bx"></span><span>warn readers about the dangers of cyclones.
+            <span class="why">Dead. The cyclone is one clause in sentence one. The article is not about cyclones.</span></span></li>
+          <li class="pick"><span class="bx"></span><span>describe how three businesses recovered after a disaster.
+            <span class="why">This one covers Hana, Tomasi <b>and</b> Priya, and the whole time span. It fits everything.</span></span></li>
+          <li><span class="bx"></span><span>explain how to run a bakery from a shipping container.
+            <span class="why">Dead. True of one sentence about one person. Classic &ldquo;only one part&rdquo; trap.</span></span></li>
+          <li><span class="bx"></span><span>persuade readers to shop at local businesses.
+            <span class="why">Dead. The writer never asks you to do anything. Nothing is being sold to you.</span></span></li>
+        </ul>
+        <div class="thinking"><b>How to think about it</b>
+          <p>Three of the four options are true about <em>something</em> in the text. That is deliberate. The test is whether the option covers the <em>whole</em> text.</p>
+          <p>Quick check: does my answer mention, or clearly include, every main person or section? Option two does. The others do not.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="turn"><b>Your turn</b>
+      <p class="hint">Use the same text above. Tick your answer, then open the check.</p>
+
+      <div class="q">
+        <p class="qt"><span class="n">1</span>The best title for this article would be:</p>
+        <label class="opt"><input type="radio" name="q1a"><span>Cyclone damage in the valley</span></label>
+        <label class="opt"><input type="radio" name="q1a"><span>Rebuilding, but not the same way</span></label>
+        <label class="opt"><input type="radio" name="q1a"><span>How to start a bakery business</span></label>
+        <label class="opt"><input type="radio" name="q1a"><span>Why people should support local shops</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">Rebuilding, but not the same way.</span></p>
+          <p>The article's own words are &ldquo;all three are trading again, though none of them looks the way it did before&rdquo;. That is the whole article in one line, and this title matches it.</p>
+          <p>&ldquo;Cyclone damage&rdquo; is only the setup. &ldquo;Bakery business&rdquo; is one person. &ldquo;Support local shops&rdquo; is persuading, which this writer never does.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">2</span>According to the article, what do all three business owners agree on?</p>
+        <label class="opt"><input type="radio" name="q1b"><span>That the rebuild was easier than expected.</span></label>
+        <label class="opt"><input type="radio" name="q1b"><span>That they will never return to their old premises.</span></label>
+        <label class="opt"><input type="radio" name="q1b"><span>That support from their community got them through.</span></label>
+        <label class="opt"><input type="radio" name="q1b"><span>That selling online is better than selling in a shop.</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">That support from their community got them through.</span></p>
+          <p>Last line: &ldquo;All three say the same thing about what got them through: other people in the valley.&rdquo; The question asks what <b>all three</b> agree on, so go straight to the sentence that says &ldquo;all three&rdquo;.</p>
+          <p>Option one is the opposite of &ldquo;none of them describes the past two years as easy&rdquo;. Option four is only Hana.</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- TYPE 2 ---------- -->
+  <section class="type" id="t2">
+    <div class="type-head"><span class="badge o1">2</span>
+      <h3>Why did the writer do that?<span class="pc">Performance criterion 1.2 &middot; about 5 of the 35 marks</span></h3></div>
+
+    <div class="spot o1"><b>You will know it because the question asks about a feature</b>
+      <ul>
+        <li>&ldquo;Why are <em>brackets</em> used in this sentence?&rdquo;</li>
+        <li>&ldquo;The <em>bullet points</em> have been used to&hellip;&rdquo;</li>
+        <li>&ldquo;The writer used the expression &lsquo;&hellip;&rsquo; to show&hellip;&rdquo;</li>
+        <li>&ldquo;The main purpose of the last section is to&hellip;&rdquo;</li>
+      </ul>
+    </div>
+
+    <p>This type is not asking what the text says. It is asking <b>why it was built that way</b>. Every layout choice has a job.</p>
+
+    <div class="card">
+      <h3>The features that keep coming up, and their job</h3>
+      <table class="grid">
+        <thead><tr><th>Feature</th><th>What it is almost always doing</th></tr></thead>
+        <tbody>
+          <tr><td>Bullet points</td><td>Summarising key information so it is quick to scan</td></tr>
+          <tr><td>Sub-headings</td><td>Letting a reader jump to the part they want</td></tr>
+          <tr><td>Brackets ( )</td><td>Giving a short definition, or showing a short form that gets used later</td></tr>
+          <tr><td>Quotation marks around a person's words</td><td>Showing it is that person's own voice, adding trust</td></tr>
+          <tr><td>An expression or metaphor</td><td>Painting a picture; you must translate it into plain words</td></tr>
+          <tr><td>A last section headed &ldquo;For reflection&rdquo; or similar</td><td>Getting the reader to think, not giving new facts</td></tr>
+          <tr><td>A photo or diagram</td><td>Showing something the words alone would take a paragraph to explain</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="we">
+      <div class="we-top"><b>Worked example</b></div>
+      <div class="we-body">
+        <p class="we-q">From the text: <em>&ldquo;people needed somewhere to sit down more than they needed another shelf&rdquo;.</em><br>
+          The writer included Priya's own words in quotation marks in order to:</p>
+        <ul class="opts">
+          <li><span class="bx"></span><span>show that Priya was upset about the change.
+            <span class="why">Dead. Nothing in the words is upset. You are adding a feeling that is not there.</span></span></li>
+          <li class="pick"><span class="bx"></span><span>let Priya explain her decision in her own voice.
+            <span class="why">That is exactly what a direct quote does. It hands the explanation to the person.</span></span></li>
+          <li><span class="bx"></span><span>prove that bookshops are no longer profitable.
+            <span class="why">Dead. Far too big a claim. One quote about one shop proves nothing about all bookshops.</span></span></li>
+          <li><span class="bx"></span><span>show that the writer disagrees with Priya.
+            <span class="why">Dead. A quote is not a disagreement. The writer passes no judgement anywhere.</span></span></li>
+        </ul>
+        <div class="thinking"><b>How to think about it</b>
+          <p>Ask the plain question: <em>what does this feature do for the reader?</em> A quotation mark hands you someone's actual voice. So the answer will be about voice, or trust, or explaining in their own words.</p>
+          <p>Notice how two of the wrong options work: they invent an emotion, and they over-claim. Watch for both.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="turn"><b>Your turn</b>
+      <p class="hint">A different short text this time.</p>
+      <div class="extract">
+        <span class="lab">Read this</span>
+        <h4>Before you go tramping</h4>
+        <p>Every year, search and rescue teams are called out to people who set off unprepared. Most of those call-outs were preventable.</p>
+        <p>Before any overnight trip, check that you have:</p>
+        <ul>
+          <li>a way to call for help that does not rely on cellphone coverage</li>
+          <li>more food than you think you need</li>
+          <li>a warm layer that still works when it is wet</li>
+        </ul>
+        <p>Tell someone your plan and when you expect to be back. That single step is the one that most often gets people found quickly.</p>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">1</span>The bullet points in this text have been used to:</p>
+        <label class="opt"><input type="radio" name="q2a"><span>list the items in the order you should pack them.</span></label>
+        <label class="opt"><input type="radio" name="q2a"><span>set out key items clearly so they are easy to check.</span></label>
+        <label class="opt"><input type="radio" name="q2a"><span>show which items are the most expensive.</span></label>
+        <label class="opt"><input type="radio" name="q2a"><span>prove that most trampers are unprepared.</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">Set out key items clearly so they are easy to check.</span></p>
+          <p>The sentence before them says &ldquo;check that you have&rdquo;. Bullets almost always mean <b>scannable key information</b>. Nothing suggests order or price.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">2</span>The writer put the last paragraph on its own, after the list, mainly to:</p>
+        <label class="opt"><input type="radio" name="q2b"><span>make the text look longer.</span></label>
+        <label class="opt"><input type="radio" name="q2b"><span>introduce a completely new topic.</span></label>
+        <label class="opt"><input type="radio" name="q2b"><span>give the reader a final instruction and stress how important it is.</span></label>
+        <label class="opt"><input type="radio" name="q2b"><span>repeat the information already given in the bullet points.</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">Give the reader a final instruction and stress how important it is.</span></p>
+          <p>The clue is inside the paragraph: &ldquo;That single step is the one that most often gets people found quickly.&rdquo; The writer separated it because it matters most, not because it is new or repeated.</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- TYPE 3 ---------- -->
+  <section class="type" id="t3">
+    <div class="type-head"><span class="badge o1">3</span>
+      <h3>What does this word mean?<span class="pc">Performance criterion 1.3 &middot; about 5 of the 35 marks</span></h3></div>
+
+    <div class="spot o1"><b>You will know it because</b>
+      <ul>
+        <li>A sentence is quoted back at you, with one word in <em>italics</em> or bold.</li>
+        <li>The question says &ldquo;The best word to replace <em>X</em> is&rdquo; or &ldquo;the closest meaning to <em>X</em>&rdquo;.</li>
+        <li>All four options are single words, or very short phrases.</li>
+      </ul>
+    </div>
+
+    <p>This is the most winnable type in the paper, because you do not need to already know the word.</p>
+
+    <ol class="steps">
+      <li><b>Cover the word.</b> Read the sentence with a gap where it was.</li>
+      <li><b>Say your own word out loud in the gap.</b> Do not look at the options yet. Your own guess protects you from being pushed around by the four choices.</li>
+      <li><b>Now read the options</b> and pick whichever is closest to your guess.</li>
+      <li><b>Put it back in the sentence and read the whole thing.</b> If it reads oddly, it is wrong.</li>
+    </ol>
+
+    <div class="we">
+      <div class="we-top"><b>Worked example</b></div>
+      <div class="we-body">
+        <p class="we-q">From a text: <em>&ldquo;Rutendo has published three books about how Rachel's <b>perseverance</b> helps her through various challenges.&rdquo;</em><br>
+          The best word to replace <b>perseverance</b> is:</p>
+        <ul class="opts">
+          <li class="pick"><span class="bx"></span><span>determination
+            <span class="why">Reads perfectly: &ldquo;how Rachel's determination helps her through challenges&rdquo;.</span></span></li>
+          <li><span class="bx"></span><span>independence
+            <span class="why">Close-ish, but it is about being alone, not about not giving up.</span></span></li>
+          <li><span class="bx"></span><span>consideration
+            <span class="why">That is thoughtfulness towards others. Wrong direction entirely.</span></span></li>
+          <li><span class="bx"></span><span>enthusiasm
+            <span class="why">That is excitement. You can be enthusiastic and still quit.</span></span></li>
+        </ul>
+        <div class="thinking"><b>How to think about it</b>
+          <p>Cover the word. &ldquo;How Rachel's ______ helps her through various challenges.&rdquo; Your own guess is probably something like <em>not giving up</em>, or <em>toughness</em>.</p>
+          <p>Now the options. Which is closest to &ldquo;not giving up&rdquo;? Determination. You never needed to know the word <em>perseverance</em> at all.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="turn"><b>Your turn</b>
+      <p class="hint">Cover the bold word first. Guess before you read the options.</p>
+
+      <div class="q">
+        <p class="qt"><span class="n">1</span><em>&ldquo;The trail winds through busy cities and rural towns, beside volcanoes, and alongside <b>meandering</b> rivers.&rdquo;</em><br>The best word to replace <b>meandering</b> is:</p>
+        <label class="opt"><input type="radio" name="q3a"><span>winding</span></label>
+        <label class="opt"><input type="radio" name="q3a"><span>freezing</span></label>
+        <label class="opt"><input type="radio" name="q3a"><span>dangerous</span></label>
+        <label class="opt"><input type="radio" name="q3a"><span>shallow</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">winding</span></p>
+          <p>Two clues. The sentence is a list of scenery words, so it is describing shape, not temperature or danger. And the word &ldquo;winds&rdquo; appears earlier in the same sentence, which is a strong hint.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">2</span><em>&ldquo;Detector dogs are extensively trained to find items through their <b>keen</b> sense of smell, which is far more sensitive than a human's.&rdquo;</em><br>The word closest in meaning to <b>keen</b> is:</p>
+        <label class="opt"><input type="radio" name="q3b"><span>eager</span></label>
+        <label class="opt"><input type="radio" name="q3b"><span>sharp</span></label>
+        <label class="opt"><input type="radio" name="q3b"><span>gentle</span></label>
+        <label class="opt"><input type="radio" name="q3b"><span>unusual</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">sharp</span></p>
+          <p>This is a word with two meanings, which is exactly why they chose it. &ldquo;Keen&rdquo; can mean <em>eager</em>, and that is the trap option. But here it describes a <b>sense of smell</b>, and the rest of the sentence explains it as &ldquo;far more sensitive&rdquo;. So it means sharp.</p>
+          <p>The lesson: let the sentence pick the meaning, not your first instinct.</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- TYPE 4 ---------- -->
+  <section class="type" id="t4">
+    <div class="type-head"><span class="badge o2">4</span>
+      <h3>Who is it for, and why?<span class="pc">Performance criterion 2.1 &middot; about 5 of the 35 marks</span></h3></div>
+
+    <div class="spot o2"><b>You will know it because the question asks</b>
+      <ul>
+        <li>&ldquo;This text has most likely been written <em>for</em>&hellip;&rdquo;</li>
+        <li>&ldquo;The main purpose of Text A is to&hellip;&rdquo;</li>
+        <li>&ldquo;The writer most likely thinks&hellip;&rdquo;</li>
+        <li>&ldquo;The writer wants the reader to feel&hellip;&rdquo;</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Audience: read the style, not the topic</h3>
+      <p>Everyone gets tricked here by thinking about the <em>subject</em>. The subject barely matters. The <b>style</b> tells you the audience:</p>
+      <table class="grid">
+        <thead><tr><th>If the text&hellip;</th><th>the audience is&hellip;</th></tr></thead>
+        <tbody>
+          <tr><td>Talks in first person, uses jokes, simple words, &ldquo;my nose is so powerful!&rdquo;</td><td>Children, or the general public</td></tr>
+          <tr><td>Uses technical terms with no explanation</td><td>People already in that job or field</td></tr>
+          <tr><td>Lists rules, obligations, &ldquo;you must&rdquo;</td><td>The people who have to follow those rules</td></tr>
+          <tr><td>Explains basic terms as it goes</td><td>Beginners or newcomers to the topic</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Purpose: there are only really four</h3>
+      <p>Almost every purpose answer is one of these. Learn the four and the options sort themselves.</p>
+      <table class="grid">
+        <thead><tr><th>Purpose</th><th>How you can tell</th></tr></thead>
+        <tbody>
+          <tr><td><b>To inform</b></td><td>Facts, neutral tone, no opinion words. Most common answer.</td></tr>
+          <tr><td><b>To persuade</b></td><td>Asks you to do or believe something. Emotive words.</td></tr>
+          <tr><td><b>To instruct</b></td><td>Steps, rules, &ldquo;you should&rdquo;, &ldquo;do not&rdquo;.</td></tr>
+          <tr><td><b>To entertain</b></td><td>Story, characters, description for enjoyment.</td></tr>
+        </tbody>
+      </table>
+      <div class="trap"><b>The trap</b>
+        <p>&ldquo;Persuade&rdquo; is offered constantly and is usually wrong. Only pick it if the writer is genuinely trying to change what you do or believe. A text that simply lists good things about something is still <b>informing</b>.</p>
+      </div>
+    </div>
+
+    <div class="we">
+      <div class="we-top"><b>Worked example</b></div>
+      <div class="we-body">
+        <p class="we-q">A text begins: <em>&ldquo;My story: Born and bred in Christchurch, I started my career playing around the airport. Did you know my nose is so powerful I could smell a juicy bone from a kilometre away?&rdquo;</em><br>
+          This text has most likely been written for:</p>
+        <ul class="opts">
+          <li><span class="bx"></span><span>people who work alongside detector dogs.
+            <span class="why">Dead. Colleagues would need facts and procedures, not a talking dog.</span></span></li>
+          <li><span class="bx"></span><span>adults who have been searched at an airport.
+            <span class="why">Dead. Nothing here is about being searched or your rights.</span></span></li>
+          <li class="pick"><span class="bx"></span><span>children who are curious about detector dogs.
+            <span class="why">Written as the dog. &ldquo;Juicy bone&rdquo;, &ldquo;Did you know&rdquo;. That is a children's voice.</span></span></li>
+          <li><span class="bx"></span><span>university students studying airport safety.
+            <span class="why">Dead. No data, no technical language. Far too playful.</span></span></li>
+        </ul>
+        <div class="thinking"><b>How to think about it</b>
+          <p>Ignore the topic. The topic is dogs and airports, which could be for anyone.</p>
+          <p>Look at the <em>voice</em>. It is written as though the dog is speaking, with a fun fact and an exclamation. Adults in a professional setting do not get written to like that.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="turn"><b>Your turn</b>
+      <div class="extract">
+        <span class="lab">Read this</span>
+        <h4>Cleaning your gear between rivers</h4>
+        <p>Didymo and other pests move between waterways on wet gear. Every operator working on the river has a legal duty to clean equipment before moving to a new catchment.</p>
+        <p>Soak all absorbent items for at least one minute in a two percent detergent solution. Non-absorbent items may be scrubbed instead. Record each clean in the site log. Random audits are carried out and unrecorded cleans are treated as non-compliance.</p>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">1</span>This text has most likely been written for:</p>
+        <label class="opt"><input type="radio" name="q4a"><span>families planning a swim at the river.</span></label>
+        <label class="opt"><input type="radio" name="q4a"><span>staff whose job involves working on rivers.</span></label>
+        <label class="opt"><input type="radio" name="q4a"><span>primary school children learning about pests.</span></label>
+        <label class="opt"><input type="radio" name="q4a"><span>scientists researching new river species.</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">Staff whose job involves working on rivers.</span></p>
+          <p>Three signals, all about style rather than topic: &ldquo;every operator&rdquo;, &ldquo;a legal duty&rdquo;, and &ldquo;non-compliance&rdquo;. Those words only make sense to someone who is being held to a rule at work.</p>
+          <p>Families and children would never be told about site logs and audits.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">2</span>The main purpose of this text is to:</p>
+        <label class="opt"><input type="radio" name="q4b"><span>persuade readers that rivers are worth protecting.</span></label>
+        <label class="opt"><input type="radio" name="q4b"><span>describe what didymo looks like.</span></label>
+        <label class="opt"><input type="radio" name="q4b"><span>tell workers exactly what they must do and record.</span></label>
+        <label class="opt"><input type="radio" name="q4b"><span>entertain readers with a story about a river.</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">Tell workers exactly what they must do and record.</span></p>
+          <p>This is <b>instructing</b>. Soak for one minute, scrub, record in the log. Steps and duties.</p>
+          <p>Note that option one is tempting because protecting rivers is obviously a good thing, but the writer never once argues for it. They assume you already accept it and go straight to the rules.</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- TYPE 5 ---------- -->
+  <section class="type" id="t5">
+    <div class="type-head"><span class="badge o2">5</span>
+      <h3>Can you trust it?<span class="pc">Performance criterion 2.2 &middot; about 5 of the 35 marks</span></h3></div>
+
+    <div class="spot o2"><b>You will know it because the question mentions</b>
+      <ul>
+        <li>&ldquo;When deciding if this article is <em>reliable</em>, you should consider&hellip;&rdquo;</li>
+        <li>&ldquo;The writer helps the reader <em>trust</em> the information by&hellip;&rdquo;</li>
+        <li>&ldquo;Which post is the <em>least clear</em>&hellip;&rdquo; or &ldquo;which claim is <em>misleading</em>&hellip;&rdquo;</li>
+        <li>&ldquo;The most likely reason X happened&hellip;&rdquo;</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>What makes a text more trustworthy</h3>
+      <ul style="padding-left:22px">
+        <li>A named author, especially one with relevant qualifications or a job in that field</li>
+        <li>A date, if the topic changes quickly</li>
+        <li>Named sources you could go and check yourself</li>
+        <li>Numbers and statistics that are attributed to someone</li>
+        <li>A link to the official organisation</li>
+        <li>Showing both sides rather than only one</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>What should make you suspicious</h3>
+      <ul style="padding-left:22px">
+        <li>Big claims with no source: &ldquo;experts agree&rdquo;, &ldquo;studies show&rdquo;</li>
+        <li>Vague words that cannot be checked: &ldquo;up to&rdquo;, &ldquo;may help&rdquo;, &ldquo;natural&rdquo;</li>
+        <li>Anyone who profits if you believe them</li>
+        <li>Only one side of an argument</li>
+        <li>No date on something that goes out of date fast</li>
+        <li>Important information left out</li>
+      </ul>
+      <div class="trap"><b>The examiner's favourite</b>
+        <p>If a text is about something fast-moving, like technology, prices, or rules, and the question asks about reliability, <b>the date is very often the answer</b>. An accurate article about phones from 2016 is not much use now.</p>
+      </div>
+    </div>
+
+    <div class="we">
+      <div class="we-top"><b>Worked example</b></div>
+      <div class="we-body">
+        <p class="we-q">An information page about a long walking trail ends with a link to the trail's official website.<br>
+          The writer helps the reader trust the information by providing:</p>
+        <ul class="opts">
+          <li><span class="bx"></span><span>lots of descriptive language.
+            <span class="why">Dead. Description makes writing enjoyable, not trustworthy. Adverts are full of it.</span></span></li>
+          <li><span class="bx"></span><span>a detailed map of the trail.
+            <span class="why">Tempting, and useful, but a map does not prove the facts are right.</span></span></li>
+          <li><span class="bx"></span><span>statistics about walkers.
+            <span class="why">Closer. But an unattributed number is just a claim.</span></span></li>
+          <li class="pick"><span class="bx"></span><span>a link to the trail's official website.
+            <span class="why">This lets you go and check for yourself, at the source that would know best.</span></span></li>
+        </ul>
+        <div class="thinking"><b>How to think about it</b>
+          <p>The test for trust is always: <em>could I go and verify this?</em></p>
+          <p>Descriptions, maps and loose numbers cannot be checked from where you sit. A link to the official body can be. That is the difference.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="turn"><b>Your turn</b>
+      <div class="extract">
+        <span class="lab">Read this</span>
+        <h4>New sleep drink &ldquo;changes everything&rdquo;</h4>
+        <p>A new bedtime drink is being called a breakthrough. Experts say it may help up to 90% of people fall asleep faster, and it is completely natural.</p>
+        <p>The drink is sold by Restwell Ltd, who also funded the research. The company would not say how many people took part in the study.</p>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">1</span>Which is the strongest reason to doubt this text?</p>
+        <label class="opt"><input type="radio" name="q5a"><span>It is quite short.</span></label>
+        <label class="opt"><input type="radio" name="q5a"><span>The company selling the drink also paid for the research.</span></label>
+        <label class="opt"><input type="radio" name="q5a"><span>It mentions sleep, which is a common topic.</span></label>
+        <label class="opt"><input type="radio" name="q5a"><span>It uses the word &ldquo;drink&rdquo; several times.</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">The company selling the drink also paid for the research.</span></p>
+          <p>This is the clearest possible conflict of interest. Restwell make money if the result is positive, so they are not a neutral source about their own product.</p>
+          <p>Length and word choice tell you nothing about truth.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">2</span>Which phrase in the text is the most misleading?</p>
+        <label class="opt"><input type="radio" name="q5b"><span>&ldquo;is being called&rdquo;</span></label>
+        <label class="opt"><input type="radio" name="q5b"><span>&ldquo;a new bedtime drink&rdquo;</span></label>
+        <label class="opt"><input type="radio" name="q5b"><span>&ldquo;may help up to 90% of people&rdquo;</span></label>
+        <label class="opt"><input type="radio" name="q5b"><span>&ldquo;would not say&rdquo;</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">&ldquo;may help up to 90% of people&rdquo;</span></p>
+          <p>Look at how much work the weasel words are doing. <b>&ldquo;May&rdquo;</b> means it might not. <b>&ldquo;Up to&rdquo;</b> 90% includes zero percent. The sentence sounds like a strong promise but legally guarantees nothing at all.</p>
+          <p>That is the single most common trick in advertising, and it comes up in this assessment often.</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- TYPE 6 ---------- -->
+  <section class="type" id="t6">
+    <div class="type-head"><span class="badge o3">6</span>
+      <h3>Which source should I pick?<span class="pc">Performance criterion 3.1 &middot; about 5 of the 35 marks</span></h3></div>
+
+    <div class="spot o3"><b>You will know it because the question invents a person with a need</b>
+      <ul>
+        <li>&ldquo;A reader wants to <em>find out about X</em>. Which link should they click?&rdquo;</li>
+        <li>&ldquo;Which of these four articles would be <em>most relevant</em> for this reader?&rdquo;</li>
+        <li>&ldquo;Based on Text C, which breed would be <em>most suitable</em>?&rdquo;</li>
+        <li>&ldquo;Which two people would be the best to <em>contact</em>?&rdquo;</li>
+      </ul>
+    </div>
+
+    <p>The examiner reports say candidates find this type <b>the hardest in the paper</b>. It is also completely mechanical once you see the method.</p>
+
+    <ol class="steps">
+      <li><b>Underline exactly what the person needs.</b> Not the topic. The specific need. This is the whole question.</li>
+      <li><b>Turn that need into two or three keywords.</b></li>
+      <li><b>Check each option against your keywords, one at a time.</b> Do not compare options against each other.</li>
+      <li><b>Most options will be about the right general topic.</b> That is the trap. Only one matches the specific need.</li>
+    </ol>
+
+    <div class="we">
+      <div class="we-top"><b>Worked example</b></div>
+      <div class="we-body">
+        <p class="we-q">A reader enjoyed Naomi's book. They are <b>particularly interested in her concerns for the health of the environment</b>. Which of her articles is most relevant?</p>
+        <ul class="opts">
+          <li><span class="bx"></span><span><b>Maruia River Retreat</b> &ndash; a luxury escape reborn as a well-being destination.
+            <span class="why">Outdoors, yes. But this is about a holiday resort. Keyword &ldquo;environment health&rdquo; fails.</span></span></li>
+          <li><span class="bx"></span><span><b>Southern Nights</b> &ndash; about what we see when we look up at the night sky.
+            <span class="why">Nature-ish, but astronomy. Nothing about environmental health.</span></span></li>
+          <li><span class="bx"></span><span><b>Exploring Bulmer Cavern</b> &ndash; cavers record what they find underground.
+            <span class="why">Exploration, not protection. Recording is not the same as caring for.</span></span></li>
+          <li class="pick"><span class="bx"></span><span><b>Coal Island</b> &ndash; a project to get rid of pests destroying our native plants and animals.
+            <span class="why">Pests, destroying, native plants and animals. Directly about environmental health.</span></span></li>
+        </ul>
+        <div class="thinking"><b>How to think about it</b>
+          <p>All four are by the same writer and all four are about the outdoors. If you match on &ldquo;outdoors&rdquo; you have a one-in-four guess.</p>
+          <p>The need was narrower: <em>concerns for the health of the environment</em>. Keywords: protecting, damage, native species. Only the last one contains any of that.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="turn"><b>Your turn</b>
+      <div class="extract">
+        <span class="lab">Read this</span>
+        <h4>Composting methods compared</h4>
+        <p><b>Worm farm.</b> Small and tidy. Handles food scraps well. Does not cope with large amounts of garden waste. Needs shade in summer.</p>
+        <p><b>Hot compost bin.</b> Breaks material down in six to eight weeks. Handles both food and garden waste. Must be turned every few days and needs a large volume to work.</p>
+        <p><b>Cold compost heap.</b> No turning required. Takes up to a year. Needs a lot of ground space.</p>
+        <p><b>Bokashi bucket.</b> Fits under a kitchen bench. Takes meat and dairy, which the others cannot. The finished material must still be buried in soil afterwards.</p>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">1</span>A family lives in an apartment with a small balcony and no garden. They want to deal with their kitchen scraps, including leftover meat. Which method suits them best?</p>
+        <label class="opt"><input type="radio" name="q6a"><span>Worm farm</span></label>
+        <label class="opt"><input type="radio" name="q6a"><span>Hot compost bin</span></label>
+        <label class="opt"><input type="radio" name="q6a"><span>Cold compost heap</span></label>
+        <label class="opt"><input type="radio" name="q6a"><span>Bokashi bucket</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">Bokashi bucket.</span></p>
+          <p>Keywords from the need: <b>no garden</b>, <b>small space</b>, <b>meat</b>.</p>
+          <p>Bokashi &ldquo;fits under a kitchen bench&rdquo; and &ldquo;takes meat and dairy, which the others cannot&rdquo;. That single line about meat rules out all three of the others by itself.</p>
+          <p>The worm farm is the trap: it is small and tidy, so it half-fits. But it cannot take the meat.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">2</span>A school has a large field, lots of grass clippings, and students who can help each week. They want usable compost by the end of the term. Which suits them best?</p>
+        <label class="opt"><input type="radio" name="q6b"><span>Worm farm</span></label>
+        <label class="opt"><input type="radio" name="q6b"><span>Hot compost bin</span></label>
+        <label class="opt"><input type="radio" name="q6b"><span>Cold compost heap</span></label>
+        <label class="opt"><input type="radio" name="q6b"><span>Bokashi bucket</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">Hot compost bin.</span></p>
+          <p>Three needs, and it is the only one that meets all three: garden waste in volume, people available to turn it, and a result within a term (six to eight weeks).</p>
+          <p>Cold compost is the trap here, because a big field suits it. But &ldquo;takes up to a year&rdquo; fails &ldquo;by the end of the term&rdquo;. Always check <b>every</b> part of the need.</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- TYPE 7 ---------- -->
+  <section class="type" id="t7">
+    <div class="type-head"><span class="badge o3">7</span>
+      <h3>Put two texts together<span class="pc">Performance criterion 3.2 &middot; about 5 of the 35 marks</span></h3></div>
+
+    <div class="spot o3"><b>You will know it because the question names more than one text</b>
+      <ul>
+        <li>&ldquo;<em>All three texts</em> mention&hellip;&rdquo;</li>
+        <li>&ldquo;After reading <em>both</em> Text A and Text B, the reader could assume&hellip;&rdquo;</li>
+        <li>&ldquo;Which part of the rules was <em>not followed</em> in Text B?&rdquo;</li>
+        <li>&ldquo;What do these two writers <em>disagree</em> about?&rdquo;</li>
+      </ul>
+    </div>
+
+    <ol class="steps">
+      <li><b>Take one option at a time.</b> Never try to hold all four in your head against two texts. That is where it falls apart.</li>
+      <li><b>For &ldquo;all texts mention&rdquo;, check each text separately.</b> Tick it off text by text. One miss kills the option.</li>
+      <li><b>For &ldquo;which rule was broken&rdquo;, go to the rules first,</b> then look at the example and find the one thing that clashes.</li>
+      <li><b>For &ldquo;what can you assume&rdquo;, the answer must be supported by both texts,</b> not just the interesting one.</li>
+    </ol>
+
+    <div class="we">
+      <div class="we-top"><b>Worked example</b></div>
+      <div class="we-body">
+        <p class="we-q">Text A explains what detector dogs do and where they work. Text B is a fun profile of Cooper, a dog at the airport. Text C compares four breeds.<br>
+          All three texts mention:</p>
+        <ul class="opts">
+          <li class="pick"><span class="bx"></span><span>places where detector dogs work.
+            <span class="why">A: airports, ships, warehouses. B: &ldquo;I work at the airport&rdquo;. C: airports and warehouses. Three from three.</span></span></li>
+          <li><span class="bx"></span><span>the different breeds of detector dogs.
+            <span class="why">C yes, B says labrador. But A never names a breed. Fails on A.</span></span></li>
+          <li><span class="bx"></span><span>how detector dogs are trained.
+            <span class="why">A and B mention training. C is only about breed strengths. Fails on C.</span></span></li>
+          <li><span class="bx"></span><span>why detector dogs enjoy working.
+            <span class="why">A explains this at length. B and C do not. Fails on two.</span></span></li>
+        </ul>
+        <div class="thinking"><b>How to think about it</b>
+          <p>Do it as a grid in your head. Option, then A? B? C? The moment one text fails, stop and move to the next option.</p>
+          <p>Nearly every wrong option here is true of <em>two</em> of the three texts. That is exactly why you must check the third rather than stopping when it feels right.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="turn"><b>Your turn</b>
+      <div class="extract">
+        <span class="lab">Read both</span>
+        <h4>Text A: from a novel</h4>
+        <p>Mere had not spoken since they left the gate. Tane kept glancing at her, waiting. The path narrowed and the trees closed over until the afternoon light went green and strange.</p>
+        <p>&ldquo;It was here,&rdquo; she said at last. &ldquo;I'm sure of it.&rdquo; But she did not step forward, and neither did he.</p>
+      </div>
+      <div class="extract">
+        <span class="lab">And this</span>
+        <h4>Text B: interview with the author</h4>
+        <p><b>Where did the story come from?</b> I grew up next to a patch of bush exactly like that one, and my sister and I were convinced something lived in it. Nothing ever did, of course. But the feeling was real, and that feeling is what the book is about. The two children are invented, but the bush is my childhood, tree for tree.</p>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">1</span>According to the author, which part of the story is based on real life?</p>
+        <label class="opt"><input type="radio" name="q7a"><span>The two children</span></label>
+        <label class="opt"><input type="radio" name="q7a"><span>The patch of bush</span></label>
+        <label class="opt"><input type="radio" name="q7a"><span>The creature in the bush</span></label>
+        <label class="opt"><input type="radio" name="q7a"><span>The conversation at the gate</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">The patch of bush.</span></p>
+          <p>Text B says it directly: &ldquo;the bush is my childhood, tree for tree&rdquo;, and just before that, &ldquo;the two children are invented&rdquo;.</p>
+          <p>The creature is the trap. The author says they <em>believed</em> in one, then immediately says &ldquo;nothing ever did&rdquo;. Feeling real is not the same as being real.</p>
+        </div></details>
+      </div>
+
+      <div class="q">
+        <p class="qt"><span class="n">2</span>After reading both texts, the reader could reasonably assume that:</p>
+        <label class="opt"><input type="radio" name="q7b"><span>Mere and Tane are the author's own children.</span></label>
+        <label class="opt"><input type="radio" name="q7b"><span>something dangerous is definitely living in the bush.</span></label>
+        <label class="opt"><input type="radio" name="q7b"><span>the writer wants the reader to feel uneasy about the bush.</span></label>
+        <label class="opt"><input type="radio" name="q7b"><span>the story ends with the children going home.</span></label>
+        <details class="ans"><summary>Check</summary><div class="ansbody">
+          <p><span class="k">The writer wants the reader to feel uneasy about the bush.</span></p>
+          <p>Both texts support it. Text A: &ldquo;green and strange&rdquo;, and neither child will step forward. Text B: &ldquo;the feeling was real, and that feeling is what the book is about&rdquo;.</p>
+          <p>Option one contradicts &ldquo;the two children are invented&rdquo;. Option two is far too certain, and the author says nothing lived there. Option four is not in either text.</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ PART 4 -->
+  <h2 class="sec"><span class="pre">Part 4</span>The four traps, in one place</h2>
+  <p class="lede">These come straight out of what NZQA says candidates get wrong. If you only remember one page, make it this one.</p>
+
+  <div class="trap"><b>Trap 1 &middot; The half-right option</b>
+    <p>It is true about <em>one part</em> of the text, but the question asked about the <em>whole</em> text. Most common on main idea and best title questions. <b>Fix:</b> ask whether your answer covers everything, or just one paragraph.</p>
+  </div>
+  <div class="trap"><b>Trap 2 &middot; The one that sounds sensible</b>
+    <p>It is a perfectly reasonable statement about the world, but it is not in the text. <b>Fix:</b> point at the words that prove it. No words, no tick.</p>
+  </div>
+  <div class="trap"><b>Trap 3 &middot; The too-strong word</b>
+    <p>Watch for <em>always</em>, <em>never</em>, <em>all</em>, <em>proves</em>, <em>definitely</em>. Texts are usually careful; absolute options are usually wrong. <b>Fix:</b> if an option is more certain than the text, be suspicious.</p>
+  </div>
+  <div class="trap"><b>Trap 4 &middot; The two-out-of-three</b>
+    <p>On &ldquo;all three texts&rdquo; questions, the wrong options are true of two texts. <b>Fix:</b> always check the third. Never stop early.</p>
+  </div>
+
+  <!-- ============================================ PART 5 -->
+  <h2 class="sec"><span class="pre">Part 5</span>On the day</h2>
+
+  <ul class="check">
+    <li><span class="bx"></span><span><b>Read the text before the questions.</b> The whole thing, once, at normal speed. Do not skim. You will read faster overall because you will not have to keep going back.</span></li>
+    <li><span class="bx"></span><span><b>Work out which type each question is.</b> Types one to three send you into the text. Types four and five ask you to step back. Types six and seven mean hunting across the texts.</span></li>
+    <li><span class="bx"></span><span><b>Answer every single question.</b> There is no penalty for a wrong answer, and a blank is a guaranteed nothing. A wild guess is one in four.</span></li>
+    <li><span class="bx"></span><span><b>Do not get stuck.</b> Every part is independent. If one is fighting you, put your best guess in now, mark it, and come back at the end.</span></li>
+    <li><span class="bx"></span><span><b>Trust your first answer unless you find new evidence.</b> Change it only if you can point to the words that show you were wrong.</span></li>
+    <li><span class="bx"></span><span><b>Take the time you need.</b> The paper is designed for 60 minutes, but there is no hard cut-off. If you have Special Assessment Conditions, use them. Ask your school well before the day.</span></li>
+  </ul>
+
+  <div class="card" style="border-left:5px solid var(--o1);border-radius:0 14px 14px 0">
+    <h3>The one-sentence version</h3>
+    <p style="font-size:20px;margin:0"><b>Every question is one of seven types, the answer is always in the text, and you must read all four options before you tick.</b></p>
+  </div>
+
+  <section class="endnote">
+    <p><b>Where this comes from.</b> The structure, the seven skill types and their exact weighting, the question wording, and the list of traps are all taken from unit standard 32403 (version 3), the 2026 NZQA assessment specifications, the two published 2026 assessment papers and their marking schedules, and the 2025 national assessment report. All practice texts here are original, written for this workbook.</p>
+    <p><a href="https://www2.nzqa.govt.nz/ncea/subjects/past-exams-and-exemplars/litnum/32403/">Real past papers and marking schedules for 32403</a></p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var rev=document.getElementById('rev'),open=false;
+  rev.addEventListener('click',function(){
+    open=!open;
+    document.querySelectorAll('details.ans').forEach(function(d){d.open=open;});
+    rev.textContent=open?'Hide all answers':'Show all answers';
+  });
+  document.getElementById('clr').addEventListener('click',function(){
+    if(!confirm('Clear every tick on this page?'))return;
+    document.querySelectorAll('input[type=radio]').forEach(function(el){el.checked=false;});
+    update();
+  });
+  var prog=document.getElementById('prog');
+  function update(){
+    var names={};
+    document.querySelectorAll('.turn input[type=radio]').forEach(function(el){names[el.name]=names[el.name]||el.checked||false;
+      if(el.checked)names[el.name]=true;});
+    var total=Object.keys(names).length,done=0;
+    for(var k in names){if(names[k])done++;}
+    prog.textContent=done+' of '+total+' answered';
+  }
+  document.addEventListener('change',function(e){if(e.target.matches('input[type=radio]'))update();});
+  update();
+})();
+</script>
+</body>
+</html>
