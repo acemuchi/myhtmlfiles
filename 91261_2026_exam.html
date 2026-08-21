@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>91261 — Apply algebraic methods in solving problems (2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000;
+  --rule:#000;
+  --grey:#6E7379;
+  --hair:#B9BDC2;
+  --line:#C7CBD0;
+  --brand:#0F2E4C;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;padding:24px 10px 60px;background:#8E9296;
+  font-family:"Source Sans 3","Frutiger","Segoe UI",Arial,sans-serif;
+  color:var(--ink);font-size:11pt;line-height:1.45;
+}
+
+/* ---------------- page ---------------- */
+.page{
+  width:210mm;min-height:297mm;margin:0 auto 22px;background:#fff;
+  position:relative;z-index:0;overflow:hidden;
+  padding:16mm 14mm 14mm 16mm;
+  box-shadow:0 10px 30px -12px rgba(0,0,0,.55);
+}
+
+/* ---------------- watermark ---------------- */
+.wm{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%) rotate(-38deg);
+  font-family:"Source Sans 3",Arial,sans-serif;
+  font-weight:700;font-size:78pt;letter-spacing:.10em;
+  color:#0F2E4C;opacity:.038;
+  white-space:nowrap;pointer-events:none;user-select:none;
+  z-index:-1;text-align:center;line-height:1.05;
+}
+.wm small{display:block;font-size:20pt;letter-spacing:.42em;opacity:.9;font-weight:600}
+
+/* ---------------- cover ---------------- */
+.nsn{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4mm}
+.nsnbox{border:1.2pt solid var(--ink);padding:2mm 3mm;font-size:8.5pt;letter-spacing:.02em}
+.nsnbox b{display:block;font-size:7.5pt;font-weight:600;letter-spacing:.06em;margin-bottom:1mm}
+.nsncells{display:flex;gap:0}
+.nsncells i{display:block;width:6.5mm;height:8mm;border:.7pt solid #444;border-right:none;font-style:normal}
+.nsncells i:last-child{border-right:.7pt solid #444}
+.supbox{text-align:right;font-size:7.5pt;font-weight:600;letter-spacing:.08em;color:#111}
+.xbox{width:11mm;height:11mm;border:1.2pt solid var(--ink);margin-left:auto;margin-top:1.5mm}
+
+.stdbar{display:flex;align-items:center;gap:5mm;border-top:2.4pt solid var(--ink);
+  border-bottom:2.4pt solid var(--ink);padding:3mm 0;margin:3mm 0 5mm}
+.stdnum{font-size:30pt;font-weight:700;letter-spacing:.14em;line-height:1}
+.bars{flex:1;height:12mm;display:flex;gap:1.1px;align-items:stretch;opacity:.88}
+.bars s{display:block;background:#000;text-decoration:none}
+
+.covtitle{font-size:15.5pt;font-weight:700;line-height:1.2;margin:0 0 1mm}
+.covsub{font-size:13pt;font-weight:400;margin:0 0 4mm}
+.credits{font-size:11.5pt;font-weight:700;margin:0 0 4mm}
+
+table.crit{width:100%;border-collapse:collapse;margin-bottom:6mm}
+table.crit th,table.crit td{border:.8pt solid var(--ink);padding:2.2mm 2.6mm;
+  vertical-align:top;font-size:9.5pt;line-height:1.35;width:33.33%}
+table.crit th{font-weight:700;text-align:left;font-size:10pt}
+
+.instr{font-size:10pt;line-height:1.6;margin-bottom:5mm}
+.instr p{margin:0 0 2.2mm}
+.instr .caps{font-weight:700;letter-spacing:.01em}
+.hatchmark{display:inline-block;width:14px;height:9px;vertical-align:-1px;
+  background-image:repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 3px);
+  border:.5pt solid #000}
+
+.covfoot{position:absolute;left:16mm;right:14mm;bottom:14mm;
+  display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:.8pt solid var(--ink);padding-top:2mm;font-size:8.5pt;color:#111}
+.totalbox{border:1.2pt solid var(--ink);width:26mm;height:14mm;position:relative}
+.totalbox span{position:absolute;top:-5.2mm;left:0;font-size:8pt;font-weight:700;letter-spacing:.08em}
+
+/* ---------------- question pages ---------------- */
+.qpage{display:grid;grid-template-columns:1fr 21mm;gap:0 5mm}
+.qmain{min-width:0}
+.assessor{border-left:.8pt solid var(--ink);padding-left:3mm;
+  font-size:7.5pt;font-weight:600;letter-spacing:.06em;color:#111;line-height:1.25}
+.assessor span{writing-mode:vertical-rl;transform:rotate(180deg);display:block;margin-top:2mm}
+
+h2.qh{font-size:13pt;font-weight:700;letter-spacing:.08em;margin:0 0 4mm}
+.part{display:grid;grid-template-columns:9mm 1fr;margin:0 0 1.5mm;font-size:11pt}
+.part>.lbl{font-weight:400}
+.sub{display:grid;grid-template-columns:9mm 1fr;margin:0 0 1.5mm;padding-left:9mm;font-size:11pt}
+.ptext{line-height:1.55}
+.ptext p{margin:0 0 2mm}
+.marksn{float:right;font-size:9pt;color:#555;font-style:italic}
+
+.lines{width:100%;background-image:repeating-linear-gradient(
+  to bottom,transparent 0,transparent 27px,var(--line) 27px,var(--line) 28px);
+  background-repeat:repeat-y;margin:2.5mm 0 4mm}
+.l4{height:112px}.l5{height:140px}.l6{height:168px}.l7{height:196px}
+.l8{height:224px}.l9{height:252px}.l10{height:280px}.l12{height:336px}
+.l14{height:392px}.l16{height:448px}
+
+.pfoot{position:absolute;left:16mm;right:14mm;bottom:9mm;
+  display:flex;justify-content:space-between;font-size:8.5pt;color:#111}
+
+/* cross-hatch outer strip */
+.hatch{position:absolute;top:0;bottom:0;width:9mm;overflow:hidden;
+  font-size:5.2pt;letter-spacing:.02em;color:#000;opacity:.13;
+  line-height:1.5;word-break:break-all;pointer-events:none;user-select:none;z-index:1}
+.hatch.r{right:2mm}
+.hatch.l{left:3mm}
+
+/* ---------------- maths typography ---------------- */
+.m{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-style:italic;font-size:1.06em}
+.m .up{font-style:normal}
+.n{font-family:"Source Serif 4",Georgia,serif;font-style:normal}
+sup,sub{font-size:.68em;line-height:0}
+.frac{display:inline-block;vertical-align:-0.62em;text-align:center;
+  font-family:"Source Serif 4",Georgia,serif;font-style:italic;margin:0 .18em;line-height:1.2}
+.frac>.nu{display:block;padding:0 .34em;border-bottom:1pt solid currentColor}
+.frac>.de{display:block;padding:0 .34em}
+.rt{display:inline-block;font-family:"Source Serif 4",Georgia,serif}
+.rt>.rad{font-style:normal}
+.rt>.bar{border-top:1pt solid currentColor;padding:0 .18em 0 .1em;font-style:italic}
+.br{font-family:"Source Serif 4",Georgia,serif;font-style:normal;font-size:1.25em;vertical-align:-.12em}
+
+/* ---------------- print ---------------- */
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff;padding:0}
+  .page{margin:0;box-shadow:none;page-break-after:always;width:210mm;height:297mm}
+  .page:last-child{page-break-after:auto}
+  .wm{opacity:.05;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hatch{opacity:.14}
+  .bars s{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:840px){
+  body{padding:10px 4px 40px}
+  .page{width:100%;padding:12mm 8mm}
+  .qpage{grid-template-columns:1fr 15mm}
+  .hatch{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="page">
+  <div class="wm">ACE NCEA<small>PRACTICE PAPER</small></div>
+
+  <div class="nsn">
+    <div class="nsnbox">
+      <b>NATIONAL STUDENT NUMBER</b>
+      <div class="nsncells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="supbox">
+      SUPERVISOR&rsquo;S USE ONLY
+      <div class="xbox"></div>
+    </div>
+  </div>
+
+  <div class="stdbar">
+    <span class="stdnum">91261</span>
+    <span class="bars" aria-hidden="true">
+      <s style="flex:1"></s><s style="flex:3"></s><s style="flex:1"></s><s style="flex:1"></s><s style="flex:2"></s>
+      <s style="flex:1"></s><s style="flex:3"></s><s style="flex:2"></s><s style="flex:1"></s><s style="flex:1"></s>
+      <s style="flex:3"></s><s style="flex:1"></s><s style="flex:2"></s><s style="flex:1"></s><s style="flex:3"></s>
+      <s style="flex:1"></s><s style="flex:1"></s><s style="flex:2"></s><s style="flex:3"></s><s style="flex:1"></s>
+      <s style="flex:2"></s><s style="flex:1"></s><s style="flex:1"></s><s style="flex:3"></s><s style="flex:2"></s>
+      <s style="flex:1"></s><s style="flex:3"></s><s style="flex:1"></s><s style="flex:2"></s><s style="flex:1"></s>
+    </span>
+  </div>
+
+  <p class="covtitle">Level 2 Mathematics and Statistics 2026</p>
+  <p class="covsub"><b>91261</b> Apply algebraic methods in solving problems</p>
+  <p class="credits">Credits: Four</p>
+
+  <table class="crit">
+    <tr>
+      <th>Achievement</th>
+      <th>Achievement with Merit</th>
+      <th>Achievement with Excellence</th>
+    </tr>
+    <tr>
+      <td>Apply algebraic methods in solving problems.</td>
+      <td>Apply algebraic methods, using relational thinking, in solving problems.</td>
+      <td>Apply algebraic methods, using extended abstract thinking, in solving problems.</td>
+    </tr>
+  </table>
+
+  <div class="instr">
+    <p>Check that the National Student Number (NSN) on your admission slip is the same as the number at the top of this page.</p>
+    <p>You should attempt ALL the questions in this booklet.</p>
+    <p>Show ALL working.</p>
+    <p>Make sure that you have the Formulae Sheet L2&ndash;MATHF.</p>
+    <p>You are required to show algebraic working in this paper. Guess-and-check methods, and correct answer(s) only, will generally limit grades to Achievement.</p>
+    <p>If you need more room for any answer, use the extra space provided at the back of this booklet and clearly number the question.</p>
+    <p>Check that this booklet has pages 2&ndash;8 in the correct order and that none of these pages is blank.</p>
+    <p>Do not write in any cross-hatched area <span class="hatchmark"></span>. This area may be cut off when the booklet is marked.</p>
+    <p class="caps">YOU MUST HAND THIS BOOKLET TO THE SUPERVISOR AT THE END OF THE EXAMINATION.</p>
+  </div>
+
+  <div class="covfoot">
+    <span>Ace NCEA &middot; Practice Examination &middot; Not an NZQA publication</span>
+    <div class="totalbox"><span>TOTAL</span></div>
+  </div>
+</section>
+
+<!-- ============================== Q1 p2 ============================== -->
+<section class="page">
+  <div class="wm">ACE NCEA<small>PRACTICE PAPER</small></div>
+  <div class="hatch l">DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA</div>
+
+  <div class="qpage">
+    <div class="qmain">
+      <h2 class="qh">QUESTION ONE</h2>
+
+      <div class="part">
+        <div class="lbl">(a)</div>
+        <div class="ptext">Simplify each expression, leaving your answer with positive indices.</div>
+      </div>
+
+      <div class="sub">
+        <div class="lbl">(i)</div>
+        <div class="ptext">
+          <span class="frac"><span class="nu">(2<span class="m">a</span><sup>3</sup>)<sup>4</sup></span><span class="de">8<span class="m">a</span><sup>&minus;2</sup></span></span>
+        </div>
+      </div>
+      <div class="lines l5"></div>
+
+      <div class="sub">
+        <div class="lbl">(ii)</div>
+        <div class="ptext">
+          <span class="br">(</span><span class="frac"><span class="nu">25<span class="m">m</span><sup>6</sup></span><span class="de">4</span></span><span class="br">)</span><sup>&minus;0.5</sup>
+        </div>
+      </div>
+      <div class="lines l5"></div>
+
+      <div class="part">
+        <div class="lbl">(b)</div>
+        <div class="ptext">Solve the equation &nbsp;3<span class="m">x</span><sup>2</sup> + 5<span class="m">x</span> &minus; 2 = 0.</div>
+      </div>
+      <div class="lines l6"></div>
+
+      <div class="part">
+        <div class="lbl">(c)</div>
+        <div class="ptext">Simplify fully &nbsp;<span class="frac"><span class="nu">6<span class="m">x</span><sup>2</sup> + 7<span class="m">x</span> &minus; 3</span><span class="de">2<span class="m">x</span><sup>2</sup> + 9<span class="m">x</span> + 9</span></span>.</div>
+      </div>
+      <div class="lines l7"></div>
+    </div>
+    <div class="assessor"><span>ASSESSOR&rsquo;S USE ONLY</span></div>
+  </div>
+
+  <div class="pfoot"><span>2</span><span>Mathematics and Statistics 91261, 2026</span></div>
+</section>
+
+<!-- ============================== Q1 p3 ============================== -->
+<section class="page">
+  <div class="wm">ACE NCEA<small>PRACTICE PAPER</small></div>
+  <div class="hatch r">DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA</div>
+
+  <div class="qpage">
+    <div class="qmain">
+
+      <div class="part">
+        <div class="lbl">(d)</div>
+        <div class="ptext">
+          <p>A rectangular sheet of metal measures 20&nbsp;cm by 12&nbsp;cm.</p>
+          <p>A square of side <span class="m">x</span>&nbsp;cm is cut from each corner, and the sides are folded up to form an open box.</p>
+          <p>The area of the base of the box is 96&nbsp;cm<sup>2</sup>.</p>
+          <p>Find the value of <span class="m">x</span>, correct to 3 significant figures.</p>
+        </div>
+      </div>
+      <div class="lines l12"></div>
+
+      <div class="part">
+        <div class="lbl">(e)</div>
+        <div class="ptext">
+          <p>The expression &nbsp;<span class="m">m</span><span class="m">x</span><sup>2</sup> + 4<span class="m">x</span> + (<span class="m">m</span> + 3)&nbsp; can be written as a perfect square.</p>
+          <p>Find the value(s) of <span class="m">m</span>.</p>
+          <p>Explain clearly why any value you find must be rejected.</p>
+        </div>
+      </div>
+      <div class="lines l14"></div>
+
+    </div>
+    <div class="assessor"><span>ASSESSOR&rsquo;S USE ONLY</span></div>
+  </div>
+
+  <div class="pfoot"><span>3</span><span>Mathematics and Statistics 91261, 2026</span></div>
+</section>
+
+<!-- ============================== Q2 p4 ============================== -->
+<section class="page">
+  <div class="wm">ACE NCEA<small>PRACTICE PAPER</small></div>
+  <div class="hatch l">DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA</div>
+
+  <div class="qpage">
+    <div class="qmain">
+      <h2 class="qh">QUESTION TWO</h2>
+
+      <div class="part">
+        <div class="lbl">(a)</div>
+        <div class="ptext">&nbsp;</div>
+      </div>
+
+      <div class="sub">
+        <div class="lbl">(i)</div>
+        <div class="ptext">Find <span class="m">m</span> if &nbsp;log<sub>3</sub>(2<span class="m">m</span> &minus; 5) = 4.</div>
+      </div>
+      <div class="lines l5"></div>
+
+      <div class="sub">
+        <div class="lbl">(ii)</div>
+        <div class="ptext">Solve the following equation:&nbsp; 2&nbsp;log<sub><span class="m">x</span></sub>(27) = 6.</div>
+      </div>
+      <div class="lines l5"></div>
+
+      <div class="part">
+        <div class="lbl">(b)</div>
+        <div class="ptext">
+          Simplify the following expression fully, writing your answer as a single logarithm.
+          <p style="margin-top:2.5mm">log(5<span class="m">b</span>) + 2&nbsp;log<span class="br">(</span><span class="frac"><span class="nu"><span class="m">b</span></span><span class="de">5</span></span><span class="br">)</span></p>
+        </div>
+      </div>
+      <div class="lines l6"></div>
+
+      <div class="part">
+        <div class="lbl">(c)</div>
+        <div class="ptext">
+          Find an expression for <span class="m">p</span> in terms of <span class="m">x</span> if
+          <p style="margin-top:2.5mm"><span class="frac"><span class="nu">3<sup>4<span class="m">x</span>+1</sup></span><span class="de">9<sup>&minus;<span class="m">x</span></sup></span></span> = 27<sup><span class="m">p</span></sup>.</p>
+        </div>
+      </div>
+      <div class="lines l7"></div>
+
+    </div>
+    <div class="assessor"><span>ASSESSOR&rsquo;S USE ONLY</span></div>
+  </div>
+
+  <div class="pfoot"><span>4</span><span>Mathematics and Statistics 91261, 2026</span></div>
+</section>
+
+<!-- ============================== Q2 p5 ============================== -->
+<section class="page">
+  <div class="wm">ACE NCEA<small>PRACTICE PAPER</small></div>
+  <div class="hatch r">DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA</div>
+
+  <div class="qpage">
+    <div class="qmain">
+
+      <div class="part">
+        <div class="lbl">(d)</div>
+        <div class="ptext">Using an algebraic method, solve &nbsp;9<sup><span class="m">x</span></sup> &minus; 12 = 4 &times; 3<sup><span class="m">x</span></sup>.</div>
+      </div>
+      <div class="lines l10"></div>
+
+      <div class="part">
+        <div class="lbl">(e)</div>
+        <div class="ptext">
+          <p>A population that increases by <span class="m">R</span>% each year can be modelled by</p>
+          <p style="margin:2mm 0"><span class="m">P</span> = <span class="m">P</span><sub>0</sub><span class="br">(</span>1 + <span class="frac"><span class="nu"><span class="m">R</span></span><span class="de">100</span></span><span class="br">)</span><sup><span class="m">n</span></sup></p>
+          <p>where <span class="m">P</span><sub>0</sub> is the population at the start, and <span class="m">P</span> is the population after <span class="m">n</span> years.</p>
+        </div>
+      </div>
+
+      <div class="sub">
+        <div class="lbl">(i)</div>
+        <div class="ptext">The population of a town grew from 12&nbsp;000 to 15&nbsp;500 over 6 years.
+          <br>Find the value of <span class="m">R</span>, correct to 3 significant figures.</div>
+      </div>
+      <div class="lines l7"></div>
+
+      <div class="sub">
+        <div class="lbl">(ii)</div>
+        <div class="ptext">Show clearly that the time <span class="m">T</span>, in years, for any such population to increase by 50% is given by
+          <p style="margin-top:2.5mm"><span class="m">T</span> = <span class="frac"><span class="nu">log(1.5)</span><span class="de">log<span class="br">(</span>1 + <span class="frac"><span class="nu"><span class="m">R</span></span><span class="de">100</span></span><span class="br">)</span></span></span></p>
+        </div>
+      </div>
+      <div class="lines l7"></div>
+
+    </div>
+    <div class="assessor"><span>ASSESSOR&rsquo;S USE ONLY</span></div>
+  </div>
+
+  <div class="pfoot"><span>5</span><span>Mathematics and Statistics 91261, 2026</span></div>
+</section>
+
+<!-- ============================== Q3 p6 ============================== -->
+<section class="page">
+  <div class="wm">ACE NCEA<small>PRACTICE PAPER</small></div>
+  <div class="hatch l">DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA</div>
+
+  <div class="qpage">
+    <div class="qmain">
+      <h2 class="qh">QUESTION THREE</h2>
+
+      <div class="part">
+        <div class="lbl">(a)</div>
+        <div class="ptext">Factorise completely &nbsp;8<span class="m">a</span><sup>3</sup><span class="m">b</span> &minus; 18<span class="m">ab</span><sup>3</sup>.</div>
+      </div>
+      <div class="lines l5"></div>
+
+      <div class="part">
+        <div class="lbl">(b)</div>
+        <div class="ptext">
+          Write the following expression as a single fraction in its simplest form.
+          <p style="margin-top:2.5mm"><span class="frac"><span class="nu">3<span class="m">x</span></span><span class="de"><span class="m">x</span> &minus; 1</span></span> &minus; <span class="frac"><span class="nu"><span class="m">x</span> + 2</span><span class="de"><span class="m">x</span> + 3</span></span></p>
+        </div>
+      </div>
+      <div class="lines l8"></div>
+
+      <div class="part">
+        <div class="lbl">(c)</div>
+        <div class="ptext">
+          Solve the following pair of simultaneous equations.
+          <p style="margin-top:2.5mm"><span class="m">y</span> = <span class="m">x</span><sup>2</sup> &minus; 2<span class="m">x</span> + 3<br>
+          <span class="m">y</span> = 2<span class="m">x</span> + 3</p>
+        </div>
+      </div>
+      <div class="lines l8"></div>
+
+    </div>
+    <div class="assessor"><span>ASSESSOR&rsquo;S USE ONLY</span></div>
+  </div>
+
+  <div class="pfoot"><span>6</span><span>Mathematics and Statistics 91261, 2026</span></div>
+</section>
+
+<!-- ============================== Q3 p7 ============================== -->
+<section class="page">
+  <div class="wm">ACE NCEA<small>PRACTICE PAPER</small></div>
+  <div class="hatch r">DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA</div>
+
+  <div class="qpage">
+    <div class="qmain">
+
+      <div class="part">
+        <div class="lbl">(d)</div>
+        <div class="ptext">
+          <p>The line &nbsp;<span class="m">y</span> = 4<span class="m">x</span> + <span class="m">c</span>&nbsp; is a tangent to the parabola &nbsp;<span class="m">y</span> = <span class="m">x</span><sup>2</sup> + 6<span class="m">x</span> + 11.</p>
+          <p>Find the value of <span class="m">c</span>.</p>
+        </div>
+      </div>
+      <div class="lines l10"></div>
+
+      <div class="part">
+        <div class="lbl">(e)</div>
+        <div class="ptext">
+          <p>A parabola has the equation</p>
+          <p style="margin:2mm 0"><span class="m">y</span> = (<span class="m">x</span> &minus; <span class="m">a</span>)(<span class="m">x</span> &minus; <span class="m">b</span>) + <span class="m">k</span></p>
+          <p>where <span class="m">a</span>, <span class="m">b</span> and <span class="m">k</span> are constants, and <span class="m">k</span> &lt; 0.</p>
+          <p>Show that this parabola must cross the <span class="m">x</span>-axis at two distinct points, for all values of <span class="m">a</span> and <span class="m">b</span>.</p>
+        </div>
+      </div>
+      <div class="lines l14"></div>
+
+    </div>
+    <div class="assessor"><span>ASSESSOR&rsquo;S USE ONLY</span></div>
+  </div>
+
+  <div class="pfoot"><span>7</span><span>Mathematics and Statistics 91261, 2026</span></div>
+</section>
+
+<!-- ============================== EXTRA p8 ============================== -->
+<section class="page">
+  <div class="wm">ACE NCEA<small>PRACTICE PAPER</small></div>
+  <div class="hatch l">DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA DO NOT WRITE IN THIS AREA</div>
+
+  <div class="qpage">
+    <div class="qmain">
+      <p style="font-size:10.5pt;margin:0 0 1mm"><b>Extra space if required.</b><br>Write the question number(s) if applicable.</p>
+      <div class="lines l16"></div>
+      <div class="lines l16"></div>
+    </div>
+    <div class="assessor">
+      <span>QUESTION NUMBER</span>
+    </div>
+  </div>
+
+  <div class="pfoot"><span>8</span><span>Mathematics and Statistics 91261, 2026</span></div>
+</section>
+
+</body>
+</html>
