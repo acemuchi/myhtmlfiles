@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: From DNA to a Punnett square | NCEA Level 1 ChemBio 1.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F1E1A; --ink2:#3D524C; --ink3:#6C7F79;
+  --paper:#E7EBE3; --card:#FCFDFB; --rule:#C6CFC4;
+  --dom:#1F4480; --domtint:#DEE7F5;
+  --rec:#8C2F5E; --rectint:#F5DFEA;
+  --flag:#7E5F0A; --flagtint:#F7EFD8;
+  --maxw:830px;
+  --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  --mono:"JetBrains Mono","SF Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background-color:var(--paper);
+  background-image:linear-gradient(rgba(15,30,26,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,30,26,.045) 1px,transparent 1px);
+  background-size:26px 26px;
+  color:var(--ink); font-family:var(--body); font-size:17.5px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+}
+p{margin:0 0 1.05em}
+strong{font-weight:600}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(231,235,227,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.topbar-inner{max-width:var(--maxw);margin:0 auto;padding:.6rem 1.25rem;display:flex;justify-content:space-between;gap:1rem;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.topbar-inner span:last-child{color:var(--ink3)}
+.progress{height:2px;background:var(--rule)}
+.progress-fill{height:100%;width:0;background:var(--dom);transition:width .12s linear}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem 5rem}
+.eyebrow{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);margin:0 0 .8rem;display:block}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,6.2vw,3.9rem);line-height:.98;letter-spacing:-.025em;margin:0 0 1rem}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,3.6vw,2.15rem);line-height:1.08;letter-spacing:-.018em;margin:0}
+h3{font-family:var(--display);font-weight:600;font-size:1.08rem;letter-spacing:-.01em;margin:0 0 .5rem}
+h4{font-family:var(--display);font-weight:600;font-size:1rem;margin:1.2rem 0 .35rem}
+.standfirst{font-size:1.2rem;line-height:1.55;color:var(--ink2);max-width:40em}
+
+/* hero */
+.hero{padding:3rem 0 2.4rem}
+.hero-grid{display:grid;gap:2.2rem;margin-top:2rem}
+@media(min-width:820px){.hero-grid{grid-template-columns:1fr auto;align-items:start;gap:3rem}}
+.rhythm{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.4rem 0 0;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase}
+.rhythm span{border:1px solid var(--rule);background:var(--card);border-radius:999px;padding:.32rem .7rem;color:var(--ink2)}
+.rhythm span.c{border-color:var(--dom);color:var(--dom)}
+.rhythm span.e{border-color:var(--rec);color:var(--rec)}
+.rhythm span.p{border-color:var(--ink);color:var(--ink)}
+
+/* module */
+.module{border-top:1px solid var(--rule);padding:2.6rem 0 1rem}
+.mod-head{display:grid;grid-template-columns:1fr;gap:.5rem;margin-bottom:.6rem}
+.mod-num{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dom)}
+.mod-goal{font-family:var(--mono);font-size:.75rem;line-height:1.6;color:var(--ink3);margin:.5rem 0 0}
+.beat{margin:2rem 0}
+.beat-label{display:flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.66rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:.85rem}
+.beat-label::before{content:"";width:16px;height:2px;background:currentColor;flex:none}
+.beat.concept .beat-label{color:var(--dom)}
+.beat.example .beat-label{color:var(--rec)}
+.beat.practice .beat-label{color:var(--ink)}
+.beat.example{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.35rem 1.3rem}
+.beat.example h3{margin-top:0}
+
+/* tiles */
+.tile{display:inline-flex;align-items:center;justify-content:center;width:1.85em;height:1.85em;border-radius:5px;
+  font-family:var(--mono);font-weight:700;font-size:.98rem;border:1.5px solid;vertical-align:middle}
+.tile.dom{background:var(--domtint);border-color:var(--dom);color:var(--dom)}
+.tile.rec{background:var(--rectint);border-color:var(--rec);color:var(--rec)}
+.geno{display:inline-flex;gap:3px;vertical-align:middle;margin:0 .12em}
+.key{display:flex;flex-wrap:wrap;gap:1.2rem;margin:1.1rem 0;font-family:var(--mono);font-size:.78rem;color:var(--ink2)}
+.key div{display:flex;align-items:center;gap:.45rem}
+
+/* punnett */
+.squarebox{display:inline-block}
+.sq-toplabel,.sq-sidelabel{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.sq-toplabel{margin-left:calc(1.6rem + 6px);margin-bottom:.4rem}
+.sq-row{display:flex;align-items:center;gap:6px}
+.sq-sidelabel{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;width:1.6rem}
+.pq{display:grid;grid-template-columns:repeat(3,58px);grid-auto-rows:58px;gap:6px}
+@media(min-width:600px){.pq{grid-template-columns:repeat(3,66px);grid-auto-rows:66px}}
+.pq>div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:1.15rem;border-radius:7px}
+.pq .corner{background:transparent}
+.pq .head{background:var(--card);border:1.5px solid var(--rule)}
+.pq .head.d{color:var(--dom);border-color:var(--dom);background:var(--domtint)}
+.pq .head.r{color:var(--rec);border-color:var(--rec);background:var(--rectint)}
+.pq .cell{background:var(--card);border:1.5px solid var(--rule);color:var(--ink);opacity:1;
+  transition:opacity .3s ease,transform .3s ease,box-shadow .18s ease}
+.pq.armed .cell{opacity:0;transform:scale(.9)}
+.pq.armed .cell.on{opacity:1;transform:scale(1)}
+.pq .cell.aff{background:var(--rectint);border-color:var(--rec);color:var(--rec)}
+.pq .head.lit{box-shadow:0 0 0 3px rgba(31,68,128,.22)}
+.pq .head.r.lit{box-shadow:0 0 0 3px rgba(140,47,94,.22)}
+.pq .cell:hover,.pq .cell:focus-visible{box-shadow:0 0 0 3px rgba(15,30,26,.16);outline:none}
+.sq-caption{font-family:var(--mono);font-size:.7rem;color:var(--ink3);margin-top:.7rem;max-width:23rem;line-height:1.6}
+button.build{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);
+  color:var(--paper);border:none;border-radius:6px;padding:.6rem 1rem;cursor:pointer;margin-top:.9rem;transition:background .18s ease}
+button.build:hover{background:var(--dom)}
+button.build:focus-visible{outline:3px solid var(--rec);outline-offset:2px}
+.exgrid{display:grid;gap:1.5rem;margin-top:1rem}
+@media(min-width:700px){.exgrid{grid-template-columns:auto 1fr;align-items:start;gap:1.8rem}}
+
+/* ladder */
+.ladder{display:grid;gap:.5rem;margin:1.4rem 0}
+.rung{display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;align-items:start;background:var(--card);
+  border:1px solid var(--rule);border-left:4px solid var(--dom);border-radius:8px;padding:.8rem 1rem}
+.rung .n{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--ink3);padding-top:.35rem}
+.rung b{font-family:var(--display);font-weight:700;font-size:1rem;display:block;margin-bottom:.1rem}
+.rung p{margin:0;font-size:.96rem;line-height:1.58;color:var(--ink2)}
+
+/* chromosome pair */
+.pair{display:flex;gap:2.2rem;align-items:flex-start;margin:1.4rem 0;flex-wrap:wrap}
+.chrom{width:32px;height:140px;border-radius:16px;position:relative;border:1.5px solid var(--ink);background:var(--card)}
+.chrom .locus{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:.9rem}
+.chrom .locus.dom{background:var(--domtint);color:var(--dom);border:1.5px solid var(--dom)}
+.chrom .locus.rec{background:var(--rectint);color:var(--rec);border:1.5px solid var(--rec)}
+.chrom-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);text-align:center;margin-top:.55rem;width:32px}
+.pair-item{display:flex;flex-direction:column;align-items:center}
+
+/* genotype cards */
+.cards{display:grid;gap:.75rem;margin:1.3rem 0}
+@media(min-width:680px){.cards{grid-template-columns:repeat(3,1fr)}}
+.gcard{background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:.95rem}
+.gcard .gtop{display:flex;gap:4px;margin-bottom:.5rem}
+.gcard b{font-family:var(--display);display:block;font-size:.95rem}
+.gcard p{margin:.2rem 0 0;font-size:.92rem;line-height:1.5;color:var(--ink2)}
+
+/* callouts */
+.callout{border:1px solid var(--rule);border-radius:10px;padding:1.05rem 1.15rem;margin:1.4rem 0;background:var(--card)}
+.callout .tag{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:.45rem}
+.callout.trap{background:var(--flagtint);border-color:#E2D3A4}
+.callout.trap .tag{color:var(--flag)}
+.callout.marker{background:var(--domtint);border-color:#BFD0EC}
+.callout.marker .tag{color:var(--dom)}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout ul{margin:0;padding-left:1.1rem}
+.callout li{margin-bottom:.35rem;font-size:.97rem;line-height:1.58}
+.beat.example .callout{background:var(--paper)}
+.beat.example .callout.trap{background:var(--flagtint)}
+.beat.example .callout.marker{background:var(--domtint)}
+
+/* steps */
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1.3rem 0}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:2.1rem 1fr;gap:.85rem;margin-bottom:.95rem}
+ol.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:.73rem;font-weight:700;color:var(--dom);padding-top:.28rem}
+ol.steps b{font-family:var(--display);font-weight:600}
+
+.model{border-left:3px solid var(--rec);padding-left:1rem;font-style:italic;color:var(--ink2);margin-top:1rem}
+.model span{font-style:normal;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rec);display:block;margin-bottom:.4rem}
+
+/* practice */
+.beat.practice .qbox{border:1.5px solid var(--ink);border-radius:12px;padding:1.3rem;background:var(--card)}
+.qhead{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;flex-wrap:wrap}
+.qnum{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.chip{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .5rem;border-radius:4px;border:1px solid}
+.chip.a{color:var(--ink2);border-color:var(--rule);background:var(--paper)}
+.chip.m{color:var(--dom);border-color:var(--dom);background:var(--domtint)}
+.chip.e{color:var(--rec);border-color:var(--rec);background:var(--rectint)}
+.parts p{margin:0 0 .5rem}
+.qbox ul{padding-left:1.15rem;margin:.4rem 0 .9rem}
+details.reveal{margin-top:1.05rem;border-top:1px dashed var(--rule);padding-top:.85rem}
+details.reveal summary{font-family:var(--mono);font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dom);
+  cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.5rem}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"+";font-weight:700;font-size:.95rem;line-height:1}
+details[open].reveal summary::before{content:"\2013"}
+details.reveal summary:focus-visible{outline:2px solid var(--rec);outline-offset:3px}
+details.reveal .ans{padding-top:.85rem;font-size:1rem}
+details.reveal .ans h4:first-child{margin-top:0}
+
+ul.check{list-style:none;padding:0;margin:1.3rem 0}
+ul.check li{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;margin-bottom:.55rem;font-size:1rem}
+ul.check li::before{content:"\2610";font-family:var(--mono);color:var(--dom);font-size:1.05rem;line-height:1.5}
+
+footer{border-top:1px solid var(--rule);padding:2rem 0 0;font-size:.88rem;color:var(--ink3);margin-top:2.6rem}
+footer p{margin:0 0 .5rem}
+a{color:var(--dom)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pq .cell{transition:none}
+  *{animation-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner"><span>ChemBio 1.3 &middot; AS92022</span><span>Lesson 1 of 8</span></div>
+  <div class="progress"><div class="progress-fill" id="pf"></div></div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <span class="eyebrow">NCEA Level 1 Chemistry and Biology &middot; Genetic variation</span>
+  <h1>From DNA to a Punnett square</h1>
+  <p class="standfirst">Five modules. Each one teaches a single idea, shows you that idea worked twice, then hands you an exam question on it before moving on. Nothing assumes you know any genetics.</p>
+
+  <div class="rhythm">
+    <span class="c">Concept</span><span class="e">Example 1</span><span class="e">Example 2</span><span class="p">Your turn</span><span>&times; 5</span>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <h3 style="margin-top:1.6rem">The five modules</h3>
+      <ol class="steps" style="margin-top:.6rem">
+        <li><div><b>The four words</b> chromosome, DNA, gene, allele</div></li>
+        <li><div><b>Genotype and phenotype</b> and the one rule of dominance</div></li>
+        <li><div><b>Gametes</b> and building a Punnett square in five steps</div></li>
+        <li><div><b>Reading the square</b> ratios and probability</div></li>
+        <li><div><b>Working backwards</b> proving a genotype from the offspring</div></li>
+      </ol>
+      <div class="callout marker">
+        <span class="tag">Why this lesson exists</span>
+        <p>The 2025 external exam opened with <em>"Explain the relationship between chromosomes, genes, alleles, and DNA"</em> and then said <em>"Use Punnett squares to support your answer."</em> Those two instructions are modules 1 to 5.</p>
+      </div>
+    </div>
+    <div>
+      <div class="squarebox">
+        <div class="sq-toplabel">Parent 1</div>
+        <div class="sq-row">
+          <div class="sq-sidelabel">Parent 2</div>
+          <div class="pq">
+            <div class="corner"></div><div class="head d">F</div><div class="head r">f</div>
+            <div class="head d">F</div><div class="cell">FF</div><div class="cell">Ff</div>
+            <div class="head r">f</div><div class="cell">Ff</div><div class="cell aff">ff</div>
+          </div>
+        </div>
+        <p class="sq-caption">You will build this yourself in module 3 and read it in module 4. Right now it is meant to look like nothing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 1 ============ -->
+<section class="module">
+  <div class="mod-head">
+    <span class="mod-num">Module 01</span>
+    <h2>The four words: chromosome, DNA, gene, allele</h2>
+    <p class="mod-goal">Goal: use all four correctly in one sentence, in the right order of size.</p>
+  </div>
+
+  <div class="beat concept">
+    <div class="beat-label">Concept</div>
+    <p>Students swap these four words around constantly. Markers never do. They are four different things at four different sizes, and each one sits inside the one above it.</p>
+    <div class="ladder">
+      <div class="rung"><div class="n">01</div><div><b>Chromosome</b><p>A very long strand of DNA, tightly wound up, sitting in the nucleus of a cell. Humans have 46, arranged as 23 pairs.</p></div></div>
+      <div class="rung"><div class="n">02</div><div><b>DNA</b><p>The molecule the chromosome is made from. It carries information as a code written in a sequence of bases. One sentence is enough: the detailed structure is not assessed in this standard.</p></div></div>
+      <div class="rung"><div class="n">03</div><div><b>Gene</b><p>A specific section of that DNA, at a fixed position on the chromosome, which codes for one protein and therefore for one trait.</p></div></div>
+      <div class="rung"><div class="n">04</div><div><b>Allele</b><p>A different version of the same gene, caused by a slightly different sequence of bases. Same gene, same position, different information.</p></div></div>
+    </div>
+    <div class="callout trap">
+      <span class="tag">Trap</span>
+      <p><strong>Gene and allele are not swappable.</strong> The gene is the topic, the allele is the version. Everyone has the CFTR <em>gene</em>. What differs between people is which <em>alleles</em> of it they carry.</p>
+    </div>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 1</div>
+    <h3>The CFTR gene in humans</h3>
+    <p>Walk down the ladder with a real gene. The CFTR gene controls how much mucus the body produces.</p>
+    <p><strong>Chromosome:</strong> humans have two copies of chromosome 7. <strong>DNA:</strong> each of those chromosomes is a long strand of DNA carrying a sequence of bases. <strong>Gene:</strong> one specific section of chromosome 7 is the CFTR gene, which codes for a protein controlling mucus. <strong>Allele:</strong> in most people the bases in that section read one way, giving the normal allele <span class="tile dom">F</span>. In some people a small change to those bases gives a different version, the mutant allele <span class="tile rec">f</span>.</p>
+    <div class="model"><span>How to say it in the exam</span>
+      A chromosome is a long strand of DNA found in the nucleus. DNA carries information as a sequence of bases. A gene is a specific section of that DNA which codes for a protein, for example the CFTR gene codes for a protein controlling mucus production. An allele is a different version of the same gene caused by a slightly different sequence of bases, for example the normal allele F and the mutant allele f of the CFTR gene.
+    </div>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 2</div>
+    <h3>Feather colour in North Island brown kiwi</h3>
+    <p>Exactly the same four words, a completely different organism. This matters because the exam puts the biology in an unfamiliar context every year.</p>
+    <p>A kiwi carries chromosomes made of DNA. One section of that DNA is the gene for feather colour. Most kiwi carry the brown allele <span class="tile dom">B</span>. A small number carry a rare alternative version of the same gene, the white allele <span class="tile rec">b</span>, which reduces the pigment in the feathers.</p>
+    <p>Notice that the letters changed but nothing else did. There is one gene, and two alleles of it. The gene is not "brown". The gene is "feather colour", and brown is one of its alleles.</p>
+  </div>
+
+  <div class="beat practice">
+    <div class="beat-label">Your turn</div>
+    <div class="qbox">
+      <div class="qhead"><span class="qnum">Question 1</span><span class="chip a">Achieved</span><span class="chip m">Merit</span></div>
+      <p>The CFTR gene in humans controls mucus production. The normal allele (F) is dominant over the mutant allele (f).</p>
+      <div class="parts">
+        <p><strong>(a)</strong> Define the terms <em>gene</em> and <em>allele</em>.</p>
+        <p><strong>(b)</strong> Explain the relationship between chromosomes, DNA, genes and alleles. Include an example in your answer.</p>
+      </div>
+      <details class="reveal"><summary>Show the model answer</summary>
+        <div class="ans">
+          <h4>(a)</h4>
+          <p>A gene is a specific section of DNA that codes for a protein, and therefore for a trait. An allele is a different version of the same gene, produced by a slightly different sequence of bases.</p>
+          <h4>(b)</h4>
+          <p>A chromosome is a long strand of DNA tightly wound together in the nucleus of a cell. The DNA carries genetic information as a sequence of bases. A gene is a specific section of that DNA at a fixed position on the chromosome, and it codes for a protein. Because the bases in that section can differ slightly between individuals, the same gene can exist as different versions called alleles. For example, chromosome 7 contains the CFTR gene, which codes for a protein that controls mucus production. In most people the sequence gives the normal allele F, but a small change in those bases gives the mutant allele f, which is a different version of the same gene in the same position.</p>
+          <div class="callout marker" style="margin-bottom:0">
+            <span class="tag">How this is graded</span>
+            <p>Part (a) is Achieved: two accurate definitions. Part (b) is Merit, and only if the four terms are <em>linked</em> rather than listed. The linking words are "made of", "section of", and "version of". A worked example is required by the question, so an answer with no example is capped.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 2 ============ -->
+<section class="module">
+  <div class="mod-head">
+    <span class="mod-num">Module 02</span>
+    <h2>Genotype, phenotype, and the one rule of dominance</h2>
+    <p class="mod-goal">Goal: convert any description in words into letters, and predict what those letters look like.</p>
+  </div>
+
+  <div class="beat concept">
+    <div class="beat-label">Concept</div>
+    <p>Chromosomes come in matching pairs, one of each pair from each parent. Both chromosomes in a pair carry the same genes in the same positions, so <strong>you carry two copies of every gene</strong>, and those two copies can be different versions.</p>
+
+    <div class="pair">
+      <div class="pair-item"><div class="chrom"><div class="locus dom">F</div></div><div class="chrom-label">from mother</div></div>
+      <div class="pair-item"><div class="chrom"><div class="locus rec">f</div></div><div class="chrom-label">from father</div></div>
+      <div style="flex:1;min-width:230px;max-width:24rem">
+        <p style="margin:0">Same gene, same position on both chromosomes, two different alleles. This person carries one normal allele <span class="tile dom">F</span> and one mutant allele <span class="tile rec">f</span>.</p>
+      </div>
+    </div>
+
+    <p>That allele pair written as letters is the <strong>genotype</strong>. What the pair actually produces in the body is the <strong>phenotype</strong>.</p>
+    <div class="key">
+      <div><span class="tile dom">F</span> dominant allele, always a capital letter</div>
+      <div><span class="tile rec">f</span> recessive allele, always the same letter in lowercase</div>
+    </div>
+    <p>The one rule you use in every question: <strong>a dominant allele produces its phenotype whenever it is present, even as a single copy. A recessive phenotype only appears when there is no dominant allele to mask it.</strong></p>
+    <p style="font-family:var(--mono);font-size:.98rem;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.95rem 1.05rem;line-height:1.8">
+      <span class="tile dom">F</span><span class="tile dom">F</span> homozygous dominant &rarr; dominant phenotype<br>
+      <span class="tile dom">F</span><span class="tile rec">f</span> heterozygous &rarr; dominant phenotype, and a carrier<br>
+      <span class="tile rec">f</span><span class="tile rec">f</span> homozygous recessive &rarr; recessive phenotype
+    </p>
+    <p><strong>Homo</strong> means same, <strong>hetero</strong> means different. That is all those words are doing.</p>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 1</div>
+    <h3>The three CFTR genotypes</h3>
+    <p>Individuals who are homozygous recessive develop cystic fibrosis, a condition where too much mucus is produced. There are exactly three genotypes and only two phenotypes.</p>
+    <div class="cards">
+      <div class="gcard"><div class="gtop"><span class="tile dom">F</span><span class="tile dom">F</span></div><b>Homozygous dominant</b><p>Normal mucus production. Carries no mutant allele, so cannot pass one on.</p></div>
+      <div class="gcard"><div class="gtop"><span class="tile dom">F</span><span class="tile rec">f</span></div><b>Heterozygous</b><p>Normal mucus production, because the dominant allele masks the recessive one. This person is a carrier: healthy, but able to pass the mutant allele on.</p></div>
+      <div class="gcard"><div class="gtop"><span class="tile rec">f</span><span class="tile rec">f</span></div><b>Homozygous recessive</b><p>No working allele is present, so this person has cystic fibrosis and produces too much mucus.</p></div>
+    </div>
+    <p>Three genotypes, two phenotypes. That mismatch is the reason genetics questions exist at all.</p>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 2</div>
+    <h3>Why you cannot see a genotype</h3>
+    <p>Two brown kiwi are standing in front of you. One is <span class="geno"><span class="tile dom">B</span><span class="tile dom">B</span></span> and one is <span class="geno"><span class="tile dom">B</span><span class="tile rec">b</span></span>. They look identical, because a single dominant B allele is enough to produce brown feathers, and it masks the recessive b allele sitting beside it.</p>
+    <p>So the phenotype tells you something, but not everything. Reading it in reverse is far more powerful:</p>
+    <div class="callout marker">
+      <span class="tag">The detective rule you will use all lesson</span>
+      <p>If you can see the <strong>recessive</strong> phenotype, the genotype <em>must</em> be two recessive alleles. There is no other option. If you can see the <strong>dominant</strong> phenotype, the genotype is either two dominant alleles or one of each, and you cannot yet tell which.</p>
+    </div>
+  </div>
+
+  <div class="beat practice">
+    <div class="beat-label">Your turn</div>
+    <div class="qbox">
+      <div class="qhead"><span class="qnum">Question 2</span><span class="chip a">Achieved</span><span class="chip m">Merit</span></div>
+      <p>In North Island brown kiwi, brown feathers (B) are dominant over white feathers (b).</p>
+      <div class="parts">
+        <p><strong>(a)</strong> State the three possible genotypes and name the phenotype each one produces.</p>
+        <p><strong>(b)</strong> Explain why a kiwi with the genotype Bb has brown feathers.</p>
+        <p><strong>(c)</strong> A ranger says "that bird is brown, so it does not carry the white allele". Explain why the ranger cannot know this.</p>
+      </div>
+      <details class="reveal"><summary>Show the model answer</summary>
+        <div class="ans">
+          <h4>(a)</h4>
+          <p>BB, homozygous dominant: brown feathers. Bb, heterozygous: brown feathers, and this bird is a carrier of the white allele. bb, homozygous recessive: white feathers.</p>
+          <h4>(b)</h4>
+          <p>A Bb kiwi carries one dominant B allele. Only one copy of the dominant allele is needed to produce the pigment for brown feathers, so the dominant allele masks the recessive b allele and the phenotype is brown. White feathers are only expressed in the bb genotype, because only then is no dominant allele present.</p>
+          <h4>(c)</h4>
+          <p>A heterozygous bird (Bb) has exactly the same brown phenotype as a homozygous dominant bird (BB), because the dominant allele masks the recessive one. The white allele is carried in the genotype but is not expressed in the phenotype, so it cannot be detected by looking at the bird. The ranger would need either genetic testing, or evidence from the bird's offspring, to rule out a b allele.</p>
+          <div class="callout marker" style="margin-bottom:0">
+            <span class="tag">How this is graded</span>
+            <p>Part (a) is straight Achieved, and the word "carrier" is worth including. Parts (b) and (c) are Merit because they give a cause: the word "masks" plus the reason. Note that (c) is really a genotype and phenotype question in disguise, which is how the exam usually asks it.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 3 ============ -->
+<section class="module">
+  <div class="mod-head">
+    <span class="mod-num">Module 03</span>
+    <h2>Gametes, and building a Punnett square in five steps</h2>
+    <p class="mod-goal">Goal: turn any pair of parents into a completed square without thinking about it.</p>
+  </div>
+
+  <div class="beat concept">
+    <div class="beat-label">Concept</div>
+    <p>Sperm and egg cells are called <strong>gametes</strong>. A gamete carries only <em>one</em> allele of each gene, not two, and which one it gets is random.</p>
+    <p>So a heterozygous parent <span class="geno"><span class="tile dom">F</span><span class="tile rec">f</span></span> makes two kinds of gamete in roughly equal numbers: half carry <span class="tile dom">F</span>, half carry <span class="tile rec">f</span>. A homozygous parent <span class="geno"><span class="tile rec">f</span><span class="tile rec">f</span></span> can only make one kind, because both of its alleles are the same.</p>
+    <p>At <strong>fertilisation</strong>, one sperm fuses with one egg and the two single alleles combine back into a pair. That is why a Punnett square is shaped the way it is: one parent's gametes across the top, the other parent's down the side, and every box inside is one possible fertilisation.</p>
+
+    <ol class="steps">
+      <li><div><b>Assign the symbols.</b> One letter for the gene. Capital for the dominant allele, the same letter in lowercase for the recessive allele. Write the key down first.</div></li>
+      <li><div><b>Write both parent genotypes.</b> Convert the words in the question into letters. "Both parents are carriers" means both are Ff.</div></li>
+      <li><div><b>Split each parent into gametes.</b> Parent 1's two alleles go across the top, one per column. Parent 2's go down the side, one per row.</div></li>
+      <li><div><b>Fill each box.</b> Each box gets the allele from its column plus the allele from its row. Always write the capital letter first, so Ff and never fF.</div></li>
+      <li><div><b>Label it.</b> Write which parent is which. An unlabelled square is hard to award marks to.</div></li>
+    </ol>
+
+    <div class="callout trap">
+      <span class="tag">Trap</span>
+      <p>Use <strong>one letter</strong> for the whole gene. Writing B for brown and w for white is the most common way students lose an easy mark, because B and w are not versions of the same gene. Brown and white must be B and b.</p>
+    </div>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 1</div>
+    <h3>Two carriers of cystic fibrosis: Ff crossed with Ff</h3>
+    <div class="exgrid">
+      <div class="squarebox">
+        <div class="sq-toplabel">Parent 1 Ff</div>
+        <div class="sq-row">
+          <div class="sq-sidelabel">Parent 2 Ff</div>
+          <div class="pq" id="hero-sq">
+            <div class="corner"></div>
+            <div class="head d" data-head="c0">F</div>
+            <div class="head r" data-head="c1">f</div>
+            <div class="head d" data-head="r0">F</div>
+            <div class="cell" data-r="r0" data-c="c0" tabindex="0">FF</div>
+            <div class="cell" data-r="r0" data-c="c1" tabindex="0">Ff</div>
+            <div class="head r" data-head="r1">f</div>
+            <div class="cell" data-r="r1" data-c="c0" tabindex="0">Ff</div>
+            <div class="cell aff" data-r="r1" data-c="c1" tabindex="0">ff</div>
+          </div>
+        </div>
+        <button class="build" id="buildBtn">Build it box by box</button>
+        <p class="sq-caption">Hover or tab onto a box to light up the two alleles that made it.</p>
+      </div>
+      <div>
+        <p><strong>Step 1.</strong> F is the dominant normal allele, f is the recessive mutant allele.</p>
+        <p><strong>Step 2.</strong> Both parents are carriers, so both are Ff.</p>
+        <p><strong>Step 3.</strong> Parent 1 makes F and f gametes across the top. Parent 2 makes F and f gametes down the side.</p>
+        <p><strong>Step 4.</strong> Top left box takes F from the column and F from the row, giving FF. Top right takes f from the column and F from the row, giving Ff, capital first. Bottom left gives Ff. Bottom right takes f and f, giving ff.</p>
+        <p><strong>Step 5.</strong> Both parents labelled. Done.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 2</div>
+    <h3>A carrier crossed with an affected person: Ff crossed with ff</h3>
+    <div class="exgrid">
+      <div class="squarebox">
+        <div class="sq-toplabel">Carrier Ff</div>
+        <div class="sq-row">
+          <div class="sq-sidelabel">Affected ff</div>
+          <div class="pq">
+            <div class="corner"></div><div class="head d">F</div><div class="head r">f</div>
+            <div class="head r">f</div><div class="cell">Ff</div><div class="cell aff">ff</div>
+            <div class="head r">f</div><div class="cell">Ff</div><div class="cell aff">ff</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p>The five steps do not change. The only difference is that the affected parent is <span class="geno"><span class="tile rec">f</span><span class="tile rec">f</span></span>, so <strong>both</strong> of its gametes carry f. That is why the same letter appears twice down the side.</p>
+        <p>Students often think a square is wrong when a letter repeats on an edge. It is not. A homozygous parent can only make one kind of gamete, so its two rows are identical, and the square simply produces the same two outcomes twice.</p>
+        <p>Result: two boxes are Ff and two boxes are ff.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="beat practice">
+    <div class="beat-label">Your turn</div>
+    <div class="qbox">
+      <div class="qhead"><span class="qnum">Question 3</span><span class="chip a">Achieved</span><span class="chip m">Merit</span></div>
+      <p>At a wildlife sanctuary, a white kiwi (bb) is paired with a brown kiwi that is homozygous dominant (BB). Brown (B) is dominant over white (b).</p>
+      <div class="parts">
+        <p><strong>(a)</strong> Draw a Punnett square for this cross. Label both parents.</p>
+        <p><strong>(b)</strong> State the genotype of all the possible chicks.</p>
+        <p><strong>(c)</strong> Explain why none of the chicks will be white, even though one parent is white.</p>
+      </div>
+      <details class="reveal"><summary>Show the model answer</summary>
+        <div class="ans">
+          <h4>(a) and (b)</h4>
+          <div class="squarebox" style="margin:.3rem 0 1rem">
+            <div class="sq-toplabel">Brown parent BB</div>
+            <div class="sq-row">
+              <div class="sq-sidelabel">White parent bb</div>
+              <div class="pq">
+                <div class="corner"></div><div class="head d">B</div><div class="head d">B</div>
+                <div class="head r">b</div><div class="cell">Bb</div><div class="cell">Bb</div>
+                <div class="head r">b</div><div class="cell">Bb</div><div class="cell">Bb</div>
+              </div>
+            </div>
+          </div>
+          <p>Every box is Bb, so all of the chicks are heterozygous, and all of them are brown carriers of the white allele.</p>
+          <h4>(c)</h4>
+          <p>The white parent is homozygous recessive (bb), so every gamete it produces carries a b allele. The brown parent is homozygous dominant (BB), so every gamete it produces carries a B allele. Every chick therefore receives one B and one b, making it heterozygous. Because the dominant B allele masks the recessive b allele, all the chicks have brown feathers. A white chick would need two recessive alleles, and there is no way to obtain a second b allele from a BB parent.</p>
+          <div class="callout marker" style="margin-bottom:0">
+            <span class="tag">How this is graded</span>
+            <p>A correct labelled square and the genotype are Achieved. Part (c) is Merit and needs the gamete step: "every gamete from the BB parent carries B, therefore every chick has at least one B". Answers that just say "brown is dominant" describe rather than explain and stay at Achieved.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 4 ============ -->
+<section class="module">
+  <div class="mod-head">
+    <span class="mod-num">Module 04</span>
+    <h2>Reading the square: ratios and probability</h2>
+    <p class="mod-goal">Goal: get three separate answers out of four boxes, and say what they mean for a real family.</p>
+  </div>
+
+  <div class="beat concept">
+    <div class="beat-label">Concept</div>
+    <p>Once the four boxes are filled, three different things can be read off, and questions usually want all three.</p>
+    <p><strong>Genotype ratio.</strong> Count the letter combinations, homozygous dominant first. <strong>Phenotype ratio.</strong> Group the boxes by what they actually produce, not by their letters. <strong>Probability.</strong> Boxes of the type you want, out of four, given as a fraction or a percentage.</p>
+    <div class="callout trap">
+      <span class="tag">The trap markers love</span>
+      <p><strong>A 25 percent chance applies to every single pregnancy, separately.</strong> It does not mean one child in every four will be affected. If a couple already has an affected child, the next child still has a 25 percent chance, because which allele ends up in each gamete is decided randomly every time. Write that sentence into any question that mentions a couple who already have children.</p>
+    </div>
+    <div class="callout marker">
+      <span class="tag">Never let the square answer alone</span>
+      <p>A drawn square with no sentence under it is worth very little. The square is evidence. The marks are in the sentence: "The Punnett square shows a 1 in 4 chance for each pregnancy, because both parents are heterozygous and each can pass on the recessive allele."</p>
+    </div>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 1</div>
+    <h3>Reading Ff crossed with Ff</h3>
+    <p>The four boxes were FF, Ff, Ff, ff.</p>
+    <p><strong>Genotype ratio:</strong> 1 FF : 2 Ff : 1 ff.<br>
+    <strong>Phenotype ratio:</strong> FF and Ff both give normal mucus production and ff gives cystic fibrosis, so 3 unaffected : 1 affected.<br>
+    <strong>Probability:</strong> one box in four is ff, so a 1 in 4 chance, which is 25 percent, for each pregnancy.</p>
+    <p>Notice the genotype ratio and the phenotype ratio are different numbers from the same square. Losing marks here is almost always caused by giving 3:1 when the question asked for genotypes.</p>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 2</div>
+    <h3>Reading Ff crossed with ff</h3>
+    <p>The four boxes were Ff, ff, Ff, ff.</p>
+    <p><strong>Genotype ratio:</strong> 2 Ff : 2 ff, which simplifies to 1 Ff : 1 ff.<br>
+    <strong>Phenotype ratio:</strong> 1 unaffected : 1 affected.<br>
+    <strong>Probability:</strong> two boxes in four are ff, so a 50 percent chance for each pregnancy.</p>
+    <p>One extra sentence lifts this from a number to an answer: <em>every unaffected child of this couple is a carrier</em>, because the only unaffected genotype available here is Ff. That kind of observation is what separates Merit from Achieved.</p>
+  </div>
+
+  <div class="beat practice">
+    <div class="beat-label">Your turn</div>
+    <div class="qbox">
+      <div class="qhead"><span class="qnum">Question 4</span><span class="chip m">Merit</span></div>
+      <p>A couple are both heterozygous for the CFTR gene. Their first child has cystic fibrosis. They are told each pregnancy carries a 1 in 4 chance.</p>
+      <div class="parts">
+        <p><strong>(a)</strong> State the genotype ratio and the phenotype ratio for this cross.</p>
+        <p><strong>(b)</strong> Explain the probability that their second child will also have cystic fibrosis.</p>
+        <p><strong>(c)</strong> Explain one thing the Punnett square can tell this couple, and one thing it cannot.</p>
+      </div>
+      <details class="reveal"><summary>Show the model answer</summary>
+        <div class="ans">
+          <h4>(a)</h4>
+          <p>Genotype ratio 1 FF : 2 Ff : 1 ff. Phenotype ratio 3 unaffected : 1 with cystic fibrosis.</p>
+          <h4>(b)</h4>
+          <p>The probability is still 1 in 4, or 25 percent. Each fertilisation is an independent event: which allele a sperm or an egg carries is decided randomly every time a gamete is made, so the outcome of the first pregnancy has no effect on the second. Both parents are still heterozygous, so both can still pass on a recessive f allele, and the chance of the two recessive alleles meeting is unchanged.</p>
+          <h4>(c)</h4>
+          <p>It can tell them the probability for each individual pregnancy, and that any unaffected child has a 2 in 3 chance of being a carrier. It cannot tell them how many of their actual children will be affected, or which ones, because fertilisation is random. It also cannot confirm the genotype of an unaffected child, since FF and Ff produce the same phenotype and only genetic testing could distinguish between them.</p>
+          <div class="callout marker" style="margin-bottom:0">
+            <span class="tag">How this is graded</span>
+            <p>Part (b) is Merit only if you give the reason. "It is still 25 percent" alone is a statement, not an explanation. The word "independent", or a clear statement that gamete formation is random each time, is what earns the mark. Part (c) is the first taste of Excellence thinking: judging what a model is good for and where it stops.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODULE 5 ============ -->
+<section class="module">
+  <div class="mod-head">
+    <span class="mod-num">Module 05</span>
+    <h2>Working backwards: proving a genotype</h2>
+    <p class="mod-goal">Goal: start from the offspring and prove what the parents must be. This is the skill the external exam actually tests.</p>
+  </div>
+
+  <div class="beat concept">
+    <div class="beat-label">Concept</div>
+    <p>Most exam questions do not hand you two genotypes and ask for the children. They hand you the children and ask you to prove the parents. Three facts do all the work:</p>
+    <ol class="steps">
+      <li><div><b>A recessive phenotype has only one possible genotype.</b> If it shows, both alleles are recessive.</div></li>
+      <li><div><b>Every individual gets one allele from each parent.</b> So an offspring's two alleles can be split between its mother and father.</div></li>
+      <li><div><b>A parent showing the dominant phenotype must carry at least one dominant allele.</b> Combine this with fact 2 and the parent's genotype is often forced.</div></li>
+    </ol>
+    <p>The wording that earns the marks is <strong>"must have"</strong>, used with evidence. Not "the parent could be Bb" but "the parent must be Bb, because the chick is bb and could only have received a b allele from that parent".</p>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 1</div>
+    <h3>Manukura, the white kiwi</h3>
+    <p>In 2011 a white chick called Manukura hatched at P&#363;kaha in the Wairarapa, from two ordinary brown North Island brown kiwi. She was not albino: her white feathers were caused by leucism, controlled by a recessive allele. Neither parent was white. What were the parents?</p>
+    <div class="exgrid">
+      <div class="squarebox">
+        <div class="sq-toplabel">Father Bb</div>
+        <div class="sq-row">
+          <div class="sq-sidelabel">Mother Bb</div>
+          <div class="pq">
+            <div class="corner"></div><div class="head d">B</div><div class="head r">b</div>
+            <div class="head d">B</div><div class="cell">BB</div><div class="cell">Bb</div>
+            <div class="head r">b</div><div class="cell">Bb</div><div class="cell aff">bb</div>
+          </div>
+        </div>
+        <p class="sq-caption">One box in four is bb, which is the 1 in 4 chance the rangers quoted when a second white chick hatched the following season.</p>
+      </div>
+      <div>
+        <p><strong>Fact 1.</strong> Manukura is white, the recessive phenotype, so she must be bb.</p>
+        <p><strong>Fact 2.</strong> She received one allele from each parent, so one b came from her mother and one b came from her father. Each parent must carry at least one b.</p>
+        <p><strong>Fact 3.</strong> Both parents are brown, so each must also carry a B allele.</p>
+        <p>One B and one b in each parent makes both of them Bb, heterozygous carriers. The square then confirms it works: two Bb parents can produce a bb chick, with a probability of 1 in 4 at each hatching.</p>
+        <div class="model"><span>Model answer</span>
+          Manukura must be homozygous recessive (bb), because white is the recessive phenotype and is only expressed when both alleles are recessive. She inherited one allele from each parent, so each parent must have passed on a b allele. Both parents are brown, which means each must also carry a dominant B allele that masks the recessive one. Both parents are therefore heterozygous (Bb) and were carriers of the white allele without showing it. This is why the rangers had no way of knowing the allele was present in that population until a white chick appeared.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="beat example">
+    <div class="beat-label">Example 2</div>
+    <h3>The same reasoning in a human family</h3>
+    <p>This is close to the wording used in the 2025 external exam. An individual does not have cystic fibrosis. Both of their parents are unaffected, but one of their siblings has the condition. This individual then has two children, both of whom have cystic fibrosis. Prove this individual is heterozygous.</p>
+    <p><strong>Evidence from the parents.</strong> The affected sibling is ff, and received one f from each parent, so both parents must be Ff. That means our individual could have inherited F or f from either side, so at this point they are FF or Ff.</p>
+    <p><strong>Evidence from the children.</strong> Both children have cystic fibrosis, so both are ff, and each received one f from this individual. Therefore this individual must carry an f allele. Since they do not have the condition themselves, they must also carry an F allele.</p>
+    <p><strong>Conclusion.</strong> They must be Ff.</p>
+    <div class="callout marker">
+      <span class="tag">Why this version scores higher</span>
+      <p>The 2025 assessment schedule gave Excellence for using the parents, the siblings <em>and</em> the offspring together. Using only one generation caps you at Merit. When a question says "support your answer using evidence from both the parents and the children", it is telling you exactly how many pieces of evidence to use.</p>
+    </div>
+  </div>
+
+  <div class="beat practice">
+    <div class="beat-label">Your turn</div>
+    <div class="qbox">
+      <div class="qhead"><span class="qnum">Question 5</span><span class="chip e">Excellence</span></div>
+      <p>Cystic fibrosis is a serious condition, yet the recessive mutant allele (f) has remained in the human population for thousands of years.</p>
+      <p><strong>Discuss</strong> why the f allele remains in the population. In your answer, consider:</p>
+      <ul>
+        <li>which genotypes carry the allele without expressing the phenotype</li>
+        <li>how the frequency of the allele can change differently from the frequency of the phenotype</li>
+        <li>what a Punnett square can and cannot tell a family, and one purpose for tracking this allele within a family.</li>
+      </ul>
+      <details class="reveal"><summary>Show the model answer</summary>
+        <div class="ans">
+          <p>The f allele remains in the population because it is carried by heterozygous individuals (Ff) who do not express it. In a heterozygote the dominant F allele masks the recessive f allele, so the carrier has normal mucus production and is indistinguishable from a homozygous dominant individual (FF). Because carriers are healthy, nothing about their phenotype reduces their chance of surviving and reproducing, so they pass the f allele on to roughly half of their offspring without it ever being visible.</p>
+          <p>This means the frequency of the f allele in the population can stay steady or even rise while the frequency of the cystic fibrosis phenotype stays very low. For an affected child to be born, two carriers must first meet and mate, and then both must pass on their f allele, which the Punnett square shows happens in only 1 in 4 of their pregnancies. The number of heterozygotes can therefore increase, increasing the number of recessive alleles in the gene pool, without any increase in the number of people who actually have cystic fibrosis. In a small population, or where mating is not random and relatives are more likely to pair, the chance of two carriers meeting rises, so the recessive phenotype appears more often even though the allele itself is no more common than before.</p>
+          <p>A Punnett square is useful here because it turns this into a number: it gives two carriers a 25 percent probability of an affected child for each pregnancy, and it shows that two thirds of their unaffected children will themselves be carriers. However, it has clear limits. It gives a probability for each fertilisation, not a result, so a couple could have four children and none or all of them could be affected. It also cannot confirm a genotype on its own, because an unaffected individual with a family history could be FF or Ff and the square cannot distinguish between them.</p>
+          <p>This is why tracking the allele through the family matters. Following the trait through a pedigree chart, and confirming genotypes by sequencing the DNA of the CFTR gene, identifies which family members are carriers rather than leaving it to probability. That has a real purpose: carriers can be told their actual risk before deciding to have children, affected children can be diagnosed and treated earlier, and the information extends to other relatives whose status was previously unknown. The value of the finding depends on families having access to that testing in the first place.</p>
+          <div class="callout marker" style="margin-bottom:0">
+            <span class="tag">How this is graded</span>
+            <p>This reaches Excellence because it links ideas into one argument rather than listing facts: masking explains carrier survival, carrier survival explains allele frequency, allele frequency is then separated from phenotype frequency, and finally the model itself is judged. Copy the shape into every discuss or evaluate question: claim, evidence, mechanism, therefore, however.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WRAP ============ -->
+<section class="module">
+  <div class="mod-head">
+    <span class="mod-num">Before you move on</span>
+    <h2>Check yourself</h2>
+  </div>
+  <p>Cover the page and write these out from memory. If you cannot do all seven, redo that module rather than starting Lesson 2.</p>
+  <ul class="check">
+    <li>Define chromosome, DNA, gene and allele in one sentence each, in that order of size.</li>
+    <li>Say why every individual carries two alleles for each gene.</li>
+    <li>Define genotype and phenotype without using either word in its own definition.</li>
+    <li>List the three genotypes for a gene with one dominant and one recessive allele, and name each phenotype.</li>
+    <li>Explain in one sentence why a recessive phenotype needs two recessive alleles.</li>
+    <li>Build a square for Ff crossed with Ff and read off both ratios and the probability.</li>
+    <li>Prove that two brown parents of a white chick must both be heterozygous.</li>
+  </ul>
+  <div class="callout marker">
+    <span class="tag">Next</span>
+    <p>Lesson 2 covers mutation: where a brand new allele comes from in the first place, why a mutation in a body cell is never inherited, and how to write about a mutation being beneficial or harmful without losing marks for saying "good" or "bad".</p>
+  </div>
+</section>
+
+<footer>
+  <p>Lesson 1 of 8. Written against AS92022, Chemistry and Biology 1.3, Demonstrate understanding of genetic variation in relation to an identified characteristic, 5 credits, externally assessed.</p>
+  <p>Aligned to the Achievement Standard and its Explanatory Notes, the NCEA Subject Learning Outcomes for 1.3, the NZQA 2026 Assessment Specifications, and the 2025 NZQA examination paper and assessment schedule. Kiwi genetics context based on the white kiwi hatched at P&#363;kaha in 2011.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var pf=document.getElementById('pf');
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;
+    pf.style.width=(max>0?(h.scrollTop||document.body.scrollTop)/max*100:0)+'%';}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var sq=document.getElementById('hero-sq'); if(!sq) return;
+  var btn=document.getElementById('buildBtn');
+  var cells=sq.querySelectorAll('.cell');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function build(){
+    if(reduce){btn.textContent='Square complete';return;}
+    sq.classList.add('armed');
+    cells.forEach(function(c){c.classList.remove('on');});
+    cells.forEach(function(c,i){setTimeout(function(){c.classList.add('on');},180+i*300);});
+    btn.textContent='Build it again';
+  }
+  btn.addEventListener('click',build);
+
+  var seen=false;
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting && !seen){ seen=true; build(); } });
+    },{threshold:.4});
+    io.observe(sq);
+  }
+
+  var heads=sq.querySelectorAll('.head');
+  function lite(cell,on){
+    var r=cell.getAttribute('data-r'),c=cell.getAttribute('data-c');
+    heads.forEach(function(h){var k=h.getAttribute('data-head');
+      if(k===r||k===c) h.classList.toggle('lit',on);});
+  }
+  cells.forEach(function(cell){
+    cell.addEventListener('mouseenter',function(){lite(cell,true);});
+    cell.addEventListener('mouseleave',function(){lite(cell,false);});
+    cell.addEventListener('focus',function(){lite(cell,true);});
+    cell.addEventListener('blur',function(){lite(cell,false);});
+  });
+})();
+</script>
+</body>
+</html>
